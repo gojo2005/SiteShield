@@ -193,37 +193,44 @@ A high fatal share therefore means "when this goes wrong, it is often severe in 
 
 ## 📸 Screenshots
 
-### 1. Task Input & Risk Profile
+### 1. SiteShield Input Interface
 
-<!-- paste screenshot 1 here -->
+<img width="1911" height="870" alt="Screenshot 2026-12-04 220803" src="https://github.com/user-attachments/assets/587cc036-db5c-4f93-81de-e06fa60b0f6b" />
 
-### 2. Hybrid Retrieval Results
 
-<!-- paste screenshot 2 here -->
+### 2. Extracted Task Risk Profile
 
-### 3. Grounded Safety Checklist
+<img width="1867" height="842" alt="Screenshot 2026-12-04 220815" src="https://github.com/user-attachments/assets/fb4e8839-9911-49be-b33f-12a1e6dfd13e" />
 
-<!-- paste screenshot 3 here -->
 
-### 4. Full Incident Narratives
+### 3. Top Historical events showing electrocution to be reason of death in example taken.
 
-<!-- paste screenshot 4 here -->
+<img width="1867" height="842" alt="Screenshot 2026-12-04 220815" src="https://github.com/user-attachments/assets/efcc7360-1815-47c5-bffb-ae54ce847bb9" />
+
+
+### 4. Tallying and getting the same result from google search
+
+<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/9b18f8c1-4eb7-40a3-90a6-f02ac327db9c" />
+
 
 ### 5. Anti-Leakage Verification
 
-<!-- paste screenshot 5 here -->
+<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/f6fb739b-3694-4948-9027-d728520bd270" />
 
-### 6. Model & Baseline Benchmarks
 
-<!-- paste screenshot 6 here -->
+### 6. Manually Annotated Subset
 
-### 7. Severity Analysis
+<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/6763d4bb-6030-41ea-b50e-2e7f09177369" />
 
-<!-- paste screenshot 7 here -->
 
-### 8. Exposure & Reporting-Bias Caveat
+### 7. Severity and Risk Analysis
 
-<!-- paste screenshot 8 here -->
+<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/b7879851-2b81-4151-bfb6-aa53b886cf14" />
+
+
+### 8. Limitation on Data and Result
+
+<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/4200b270-922c-41a1-be49-95a8ec0bbfaf" />
 
 ---
 
