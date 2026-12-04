@@ -193,62 +193,37 @@ A high fatal share therefore means "when this goes wrong, it is often severe in 
 
 ## 📸 Screenshots
 
-> Live walkthrough of SiteShield: Tabs 1-3 of the Streamlit dashboard.
+### 1. Task Input & Risk Profile
 
-### Tab 1: Pre-Task Hazard Warning
+<!-- paste screenshot 1 here -->
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/01_task_input_risk_profile.png" alt="Task input and 4-dimensional risk profile" width="100%"><br>
-      <sub><b>1. Task input &amp; risk profile</b><br>One-sentence task plan, extracted <code>cause</code>, <code>activity_category</code>, <code>equipment_category</code>, <code>missing_control_category</code></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/02_retrieved_matches.png" alt="Top-k retrieved historical OSHA matches" width="100%"><br>
-      <sub><b>2. Hybrid retrieval results</b><br>Top-<i>k</i> historical OSHA matches ranked by BM25 + TF-IDF RRF</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/03_grounded_checklist.png" alt="Grounded pre-task safety checklist" width="100%"><br>
-      <sub><b>3. Grounded safety checklist</b><br>Dominant historical risk signals and toolbox-talk checklist tied to record IDs</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/04_full_narratives.png" alt="Full unclipped incident narratives" width="100%"><br>
-      <sub><b>4. Full incident narratives</b><br>Unclipped source narratives behind every warning</sub>
-    </td>
-  </tr>
-</table>
+### 2. Hybrid Retrieval Results
 
-### Tab 2: Model & Baseline Audit
+<!-- paste screenshot 2 here -->
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/05_anti_leakage_verified.png" alt="Anti-leakage Verified clean check" width="100%"><br>
-      <sub><b>5. Anti-leakage verification</b><br>Live <code>Verified clean</code> check on the data splits</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/06_baseline_benchmarks.png" alt="Side-by-side model benchmarks" width="100%"><br>
-      <sub><b>6. Benchmark comparison</b><br>LogReg vs. LinearSVC vs. Rule Fallback vs. <code>openai/gpt-oss-20b</code></sub>
-    </td>
-  </tr>
-</table>
+### 3. Grounded Safety Checklist
 
-### Tab 3: Severity & Risk Analysis (Case 5 Task 3)
+<!-- paste screenshot 3 here -->
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/07_severity_pairs.png" alt="Top fatal/hospitalized activity-cause pairs" width="100%"><br>
-      <sub><b>7. Severity analysis</b><br>Top fatal/hospitalized <code>(activity_category, cause)</code> pairs</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/08_exposure_caveat.png" alt="Exposure-denominator and reporting-bias caveat" width="100%"><br>
-      <sub><b>8. Exposure &amp; reporting-bias caveat</b><br>What incident-only OSHA logs can and cannot measure</sub>
-    </td>
-  </tr>
-</table>
+### 4. Full Incident Narratives
+
+<!-- paste screenshot 4 here -->
+
+### 5. Anti-Leakage Verification
+
+<!-- paste screenshot 5 here -->
+
+### 6. Model & Baseline Benchmarks
+
+<!-- paste screenshot 6 here -->
+
+### 7. Severity Analysis
+
+<!-- paste screenshot 7 here -->
+
+### 8. Exposure & Reporting-Bias Caveat
+
+<!-- paste screenshot 8 here -->
 
 ---
 
@@ -333,8 +308,6 @@ D:\SiteShield
 ├── .env                          # API credentials (gitignored; create locally)
 ├── .gitignore                    # Also excludes the quarantined vault file
 ├── configs/                      # Configuration files
-├── docs/
-│   └── screenshots/              # README screenshots (01-08 .png)
 ├── data/
 │   └── splits/
 │       ├── train_pool.csv        # 4,497 rows: retrieval, baselines, Case 5 analysis
@@ -466,4 +439,3 @@ flowchart LR
 *Built for the RODIC AI/ML Technical Assessment, Case 5. Every warning is grounded in a real record.* 🛡️
 
 </div>
-  
