@@ -215,22 +215,22 @@ A high fatal share therefore means "when this goes wrong, it is often severe in 
 
 ### 5. Anti-Leakage Verification
 
-<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/f6fb739b-3694-4948-9027-d728520bd270" />
+<img width="1887" height="836" alt="Screenshot 2026-12-04 220856" src="https://github.com/user-attachments/assets/d52cfb58-bd67-473a-95bb-99caa5610dd4" />
 
 
 ### 6. Manually Annotated Subset
 
-<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/6763d4bb-6030-41ea-b50e-2e7f09177369" />
+<img width="1917" height="802" alt="Screenshot 2026-12-04 220902" src="https://github.com/user-attachments/assets/afbccb48-34c9-4553-9af5-d42ce7122f62" />
 
 
 ### 7. Severity and Risk Analysis
 
-<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/b7879851-2b81-4151-bfb6-aa53b886cf14" />
+<img width="1917" height="888" alt="Screenshot 2026-12-04 220918" src="https://github.com/user-attachments/assets/8f83ced5-7b37-4b71-ae81-873313a766eb" />
 
 
 ### 8. Limitation on Data and Result
 
-<img width="1188" height="740" alt="Screenshot 2026-12-04 220742" src="https://github.com/user-attachments/assets/4200b270-922c-41a1-be49-95a8ec0bbfaf" />
+<img width="1917" height="807" alt="Screenshot 2026-12-04 220926" src="https://github.com/user-attachments/assets/02678f4e-8dcd-4686-be5f-4c7db38b3c2d" />
 
 ---
 
