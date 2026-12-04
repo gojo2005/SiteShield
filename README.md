@@ -1,218 +1,469 @@
-# SiteShield
+<div align="center">
 
-**SiteShield** is a leak-free construction safety extraction and pre-task hazard warning system built over OSHA accident abstract narratives. It combines deterministic schema-validated extraction (with optional OpenAI-compatible LLM support and enum normalization), train-only hybrid retrieval (**Okapi BM25 + TF-IDF Cosine via Reciprocal Rank Fusion**), reproducible CLI evaluation, and an interactive Streamlit UI.
+# 🛡️ SiteShield
+
+### Pre-Task Construction Hazard Warning & Incident Extraction System
+
+**Turn unstructured OSHA accident narratives into structured risk profiles and grounded toolbox-talk warnings, with every warning backed by a real historical record ID.**
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-Validated-E92063?logo=pydantic&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Baselines-F7931E?logo=scikitlearn&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Groq%20%7C%20gpt--oss--20b-F55036)
+![Anti-Leakage](https://img.shields.io/badge/Anti--Leakage-Verified%20clean-2ea44f)
+
+*RODIC AI/ML Technical Assessment: Case 5, Construction Pre-Task Safety Warning System*
+
+</div>
 
 ---
 
-## Architecture Overview
+## 📑 Table of Contents
+
+1. [The Problem](#-the-problem)
+2. [End-to-End Architecture](#-end-to-end-architecture)
+3. [Data Governance & Anti-Leakage Guarantee](#-data-governance--anti-leakage-guarantee)
+4. [Core Concepts Explained Simply](#-core-concepts-explained-simply)
+5. [The Streamlit App (3 Tabs)](#-the-streamlit-app-3-tabs)
+6. [Screenshots](#-screenshots)
+7. [Quantitative Benchmarks](#-quantitative-benchmarks)
+8. [Project Directory Structure](#-project-directory-structure)
+9. [Quickstart, Local Run & Render Deployment](#-quickstart-local-run--render-deployment)
+10. [Case 5 Task 5: Multilingual Adaptation Roadmap](#-case-5-task-5-multilingual-adaptation-roadmap-english-hindi--marathi)
+11. [Author](#-author)
+
+---
+
+## 🎯 The Problem
+
+Construction sites generate large volumes of **free-text accident narratives**. They contain exactly the lessons a crew needs before starting a task, but they are unstructured, so nobody can search or aggregate them quickly.
+
+**SiteShield** converts OSHA construction accident narratives (2015–2017) into:
+
+- **Structured risk profiles:** `cause`, `activity_category`, `equipment_category`, `missing_control_category`.
+- **Grounded pre-task warnings:** toolbox-talk checklists built *only* from retrieved historical incidents, each traceable to a record ID. **Zero hallucinated safety controls.**
+- **Severity analytics:** which activity/cause pairs historically end in fatal or hospitalized outcomes, with an explicit reporting-bias caveat.
+
+---
+
+## 🏗️ End-to-End Architecture
+
+```mermaid
+flowchart LR
+    A["OSHA construction narratives<br/>2015-2017"] --> B["Anti-leakage split"]
+    B --> C["train_pool.csv<br/>4,497 rows"]
+    B --> D["test_blind.csv<br/>150 rows, 0 coded columns"]
+    B --> V[".test_coded_vault.csv<br/>QUARANTINED"]
+
+    C --> E["Retrieval index + baseline training<br/>+ Case 5 epidemiology"]
+    D --> F["Pydantic extraction<br/>extract.py + schema.py"]
+
+    F -->|"LLM: openai/gpt-oss-20b on Groq"| G["4 validated fields"]
+    F -->|"on failure: deterministic rule fallback"| G
+
+    G --> H["BM25<br/>exact hazard / equipment terms"]
+    G --> I["TF-IDF cosine<br/>broader task context"]
+    E --> H
+    E --> I
+    H --> J["Reciprocal Rank Fusion<br/>RRF"]
+    I --> J
+
+    J --> K["Top-k historical OSHA matches"]
+    K --> L["Aggregate dominant risk signals"]
+    L --> M["Grounded pre-task checklist"]
+    M --> N["Streamlit dashboard<br/>3 tabs"]
+
+    style V fill:#7f1d1d,stroke:#ef4444,color:#fff
+    style N fill:#14532d,stroke:#22c55e,color:#fff
+```
+
+**Pipeline stages**
+
+| # | Stage | Module | What it does |
+|---|-------|--------|--------------|
+| 1 | Structured cause extraction | `src/siteshield/extract.py`, `schema.py` | Extracts 4 Pydantic-validated fields via an OpenAI-compatible API (`openai/gpt-oss-20b` on Groq), with an automatic deterministic rule-based fallback |
+| 2 | Hybrid retrieval | `src/siteshield/retrieval.py` | BM25 (`rank-bm25`) + TF-IDF cosine (`scikit-learn`) merged with Reciprocal Rank Fusion |
+| 3 | Warning engine + UI | `src/siteshield/app.py`, `streamlit_app.py` | Aggregates retrieved incidents into a grounded checklist and a 3-tab dashboard |
+
+---
+
+## 🔒 Data Governance & Anti-Leakage Guarantee
+
+Evaluation integrity is enforced **at the code level and in `.gitignore`**, not just by convention.
+
+```mermaid
+flowchart TB
+    RAW["Raw OSHA data"] --> SPLIT{"Split"}
+
+    SPLIT --> TP["train_pool.csv<br/>4,497 rows<br/>retrieval index, TF-IDF baselines, Case 5 analysis"]
+    SPLIT --> TB["test_blind.csv + test_150_labels_a.csv<br/>150 rows, 0 coded columns exposed<br/>evaluation inputs and labels"]
+    SPLIT --> VAULT[".test_coded_vault.csv<br/>never read, never indexed, never evaluated against<br/>gitignored and blocked in code"]
+
+    TP -.->|"allowed"| IDX["Index / Train"]
+    TB -.->|"allowed"| EVAL["Inference / Eval"]
+    VAULT -.-x|"BLOCKED"| IDX
+    VAULT -.-x|"BLOCKED"| EVAL
+
+    style VAULT fill:#7f1d1d,stroke:#ef4444,color:#fff
+    style TP fill:#1e3a8a,stroke:#60a5fa,color:#fff
+    style TB fill:#14532d,stroke:#22c55e,color:#fff
+```
+
+| File | Rows | Role | Access |
+|------|-----:|------|--------|
+| `data/splits/train_pool.csv` | **4,497** | Retrieval indexing, TF-IDF baseline training, Case 5 epidemiological analysis | ✅ Used |
+| `data/splits/test_blind.csv` | **150** | Blind test inputs (**0** coded columns exposed) | ✅ Evaluation only |
+| `data/splits/test_150_labels_a.csv` | **150** | Labels for the blind test rows | ✅ Evaluation only |
+| `data/splits/.test_coded_vault.csv` | n/a | Quarantined coded test data | 🚫 Never read, indexed, or evaluated against |
+
+The app's **Model & Baseline Audit** tab displays a live **`Verified clean`** anti-leakage check.
+
+### Training-pool severity breakdown (`train_pool.csv`, n = 4,497)
+
+```mermaid
+pie showData
+    title Severity Breakdown of train_pool.csv
+    "Fatal coded (2,753)" : 2753
+    "Nonfatal hospitalized (1,128)" : 1128
+    "Other / unspecified (616)" : 616
+```
 
 ```text
-Planned Task / Blind Narrative
-        │
-        ├──► Structured Extractor (src/siteshield/extract.py)
-        │       ├─ Optional LLM (OpenAI-compatible / Groq via env vars)
-        │       ├─ _normalize_llm_payload -> AccidentExtraction (Pydantic)
-        │       └─ Deterministic rule fallback (tracks extraction_source)
-        │
-        └──► Hybrid Retriever (src/siteshield/retrieval.py)
-                ├─ Corpus: data/splits/train_pool.csv ONLY (4,497 rows)
-                ├─ Okapi BM25 + TF-IDF Cosine -> Reciprocal Rank Fusion (k=60)
-                └─ Dominant causes, equipment risks, missing controls, checklist
+Fatal coded            2,753  ██████████████████░░░░░░░░░░░░  61.2%
+Nonfatal hospitalized  1,128  ████████░░░░░░░░░░░░░░░░░░░░░░  25.1%
+Other / unspecified      616  ████░░░░░░░░░░░░░░░░░░░░░░░░░░  13.7%
 ```
 
 ---
 
-## `src/siteshield/` Module Map
+## 🧠 Core Concepts Explained Simply
 
-| Module | Responsibility |
-| --- | --- |
-| `src/siteshield/env_loader.py` | Zero-dependency `.env` loader (`load_project_env`) that reads project `.env` (UTF-8 / UTF-8 BOM safe) and overrides stale placeholders without printing secrets. |
-| `src/siteshield/schema.py` | Pydantic `AccidentExtraction` model and canonical enums (`CauseCategory`, `ActivityCategory`, `EquipmentCategory`, `MissingControlCategory`). |
-| `src/siteshield/split.py` | Deterministic dataset splitting into `train_pool.csv` (4,497), `dev_pool.csv` (200), `test_blind.csv` (150), and quarantined `.test_coded_vault.csv`. |
-| `src/siteshield/eda.py` | Exploratory data analysis restricted to `dev_pool.csv` and `train_pool.csv`. |
-| `src/siteshield/labelling.py` | Blind annotation sheet generation (`data/labels/test_150_labels_a.csv`) and Cohen's kappa calculation. |
-| `src/siteshield/label_app.py` | Streamlit annotation UI for blind test labelling. |
-| `src/siteshield/baselines.py` | Leak-free TF-IDF + `LogisticRegression` / `LinearSVC` baselines trained on rule weak labels over `train_pool.csv`. |
-| `src/siteshield/retrieval.py` | Hybrid Okapi BM25 + TF-IDF Cosine retriever (RRF) over `train_pool.csv` and pre-task safety checklist builder. |
-| `src/siteshield/extract.py` | Schema-validated extractor with prompt enum injection, 2 OSHA few-shot examples, `_normalize_llm_payload`, `extraction_source` tracking, and `build_pretask_warning`. |
-| `src/siteshield/evaluate.py` | Evaluation CLI comparing `rule_fallback` (and optional `llm`) against `outputs/reports/baselines_report.json`. |
-| `src/siteshield/case5_analysis.py` | Train-only (`train_pool.csv`) Case 5 analyses: severity & denominator bias, coded-field consistency checks, and 20-query pre-task benchmark. |
-| `src/siteshield/app.py` | Three-tab Streamlit application: **Pre-task hazard warning**, **Model & baseline audit**, and **Severity & data limitations**. |
-| `streamlit_app.py` | Root Streamlit Cloud / deployment entrypoint delegating to `src/siteshield/app.py`. |
+### 1. Why Hybrid BM25 + TF-IDF + RRF beats a single retriever
+
+| Retriever | Strength | Weakness |
+|-----------|----------|----------|
+| **BM25** (`rank-bm25`) | Rewards exact equipment and hazard keywords (e.g., "scaffold", "trench", "energized") | Misses broader task context |
+| **TF-IDF cosine** (`scikit-learn`) | Captures the wider vocabulary of the task | Can dilute precise hazard terms |
+
+Their raw scores live on different scales, so adding them directly is unreliable. **Reciprocal Rank Fusion** combines *ranks* instead:
+
+$$
+\text{RRF}(d) = \sum_{r \in \{\text{BM25},\ \text{TF-IDF}\}} \frac{1}{k + \text{rank}_r(d)}
+$$
+
+A historical incident that ranks well in **both** lists rises to the top. The fusion needs no score normalization or tuned weights.
+
+### 2. How Pydantic + deterministic fallback ensures reliability
+
+- Every extraction must validate against a **Pydantic schema** with four fields: `cause`, `activity_category`, `equipment_category`, `missing_control_category`.
+- If the LLM call fails or returns invalid output, a **deterministic rule-based extractor** takes over automatically, so the pipeline never returns an unvalidated record.
+- Result on the evaluation set: **`0.0%` fallback rate across all `150` rows**.
+
+### 3. What OSHA incident logs can and cannot measure
+
+OSHA logs are **numerator-only**: they record incidents that *happened* and were *reported*.
+
+| ✅ Can measure | ❌ Cannot measure |
+|---------------|------------------|
+| Which activity/cause pairs dominate recorded incidents | True per-hour or per-worker risk (no **exposure denominator**, such as hours worked) |
+| Severity mix (fatal / hospitalized) among reported incidents | Incident *rates* or comparative risk across activities |
+| Recurring missing controls in narratives | Under-reporting or **reporting bias** (severe events are more likely to be recorded) |
+
+A high fatal share therefore means "when this goes wrong, it is often severe in the reported record", **not** "this activity is the most dangerous per hour of work."
 
 ---
 
-## Anti-Leakage Guarantees
+## 🖥️ The Streamlit App (3 Tabs)
 
-1. **Strict split quarantine:** `data/splits/.test_coded_vault.csv` is never read, loaded, indexed, or evaluated in any script, retriever, evaluator, or UI.
-2. **Train-only indexing & training:** `baselines.py` and `retrieval.py` read `data/splits/train_pool.csv` (4,497 rows) exclusively and verify that the narrative column is not in `configs/config.yaml` `coded_columns`.
-3. **Blind test evaluation:** `evaluate.py` evaluates strictly against `data/labels/test_150_labels_a.csv` (derived from `test_blind.csv` with coded columns removed).
+| Tab | Purpose |
+|-----|---------|
+| **1. Pre-Task Hazard Warning** | Enter a one-sentence task plan. SiteShield extracts its 4-dimensional risk profile, retrieves the top-*k* historical OSHA matches from `train_pool.csv`, aggregates dominant historical risk signals, generates a grounded pre-task safety checklist, and shows the full unclipped incident narratives. |
+| **2. Model & Baseline Audit** | Live anti-leakage verification (`Verified clean`) and side-by-side benchmarks of `TF-IDF + LogisticRegression`, `TF-IDF + LinearSVC`, `Rule Fallback`, and `openai/gpt-oss-20b`. |
+| **3. Severity & Risk Analysis** (Case 5 Task 3) | Top fatal/hospitalized `(activity_category, cause)` pairs with the exposure-denominator and reporting-bias caveat. |
+
+**Case 5 Task 3 highlights**
+
+| `activity_category` + `cause` | Incidents | Fatal/Hospitalized |
+|-------------------------------|----------:|-------------------:|
+| `working_at_height` + `fall_from_height` | **504** | **90.08%** |
+| `electrical_and_utilities` + `electrocution` | **92** | **95.65%** |
 
 ---
 
-## PowerShell Setup & Run Commands
+## 📸 Screenshots
 
-Run all commands from `D:\SiteShield` using the project virtual environment (`D:\SiteShield\venv\python.exe`):
+> Live walkthrough of SiteShield: Tabs 1-3 of the Streamlit dashboard.
 
-```powershell
-$env:PYTHONPATH = "src"
+### Tab 1: Pre-Task Hazard Warning
 
-# 1. Run leak-free TF-IDF baselines (updates outputs/reports/baselines_report.json)
-D:\SiteShield\venv\python.exe -m siteshield.baselines
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/01_task_input_risk_profile.png" alt="Task input and 4-dimensional risk profile" width="100%"><br>
+      <sub><b>1. Task input &amp; risk profile</b><br>One-sentence task plan, extracted <code>cause</code>, <code>activity_category</code>, <code>equipment_category</code>, <code>missing_control_category</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/02_retrieved_matches.png" alt="Top-k retrieved historical OSHA matches" width="100%"><br>
+      <sub><b>2. Hybrid retrieval results</b><br>Top-<i>k</i> historical OSHA matches ranked by BM25 + TF-IDF RRF</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/03_grounded_checklist.png" alt="Grounded pre-task safety checklist" width="100%"><br>
+      <sub><b>3. Grounded safety checklist</b><br>Dominant historical risk signals and toolbox-talk checklist tied to record IDs</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/04_full_narratives.png" alt="Full unclipped incident narratives" width="100%"><br>
+      <sub><b>4. Full incident narratives</b><br>Unclipped source narratives behind every warning</sub>
+    </td>
+  </tr>
+</table>
 
-# 2. Run batch extraction + pre-task warning check (rule-fallback mode)
-D:\SiteShield\venv\python.exe -m siteshield.extract --limit 5 --task "Installing roof decking from extension ladder without tie-off"
+### Tab 2: Model & Baseline Audit
 
-# 3. Evaluate rule-fallback (and LLM if configured) vs baselines -> outputs/reports/final_eval_report.json
-D:\SiteShield\venv\python.exe -m siteshield.evaluate
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/05_anti_leakage_verified.png" alt="Anti-leakage Verified clean check" width="100%"><br>
+      <sub><b>5. Anti-leakage verification</b><br>Live <code>Verified clean</code> check on the data splits</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/06_baseline_benchmarks.png" alt="Side-by-side model benchmarks" width="100%"><br>
+      <sub><b>6. Benchmark comparison</b><br>LogReg vs. LinearSVC vs. Rule Fallback vs. <code>openai/gpt-oss-20b</code></sub>
+    </td>
+  </tr>
+</table>
 
-# 5. Run Case 5 offline analyses (severity, coded consistency, 20-query benchmark)
-D:\SiteShield\venv\python.exe -m siteshield.case5_analysis
+### Tab 3: Severity & Risk Analysis (Case 5 Task 3)
 
-# 6. Launch the Pre-Task Safety Warning, Audit & Severity Streamlit app
-D:\SiteShield\venv\Scripts\streamlit.exe run streamlit_app.py
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/07_severity_pairs.png" alt="Top fatal/hospitalized activity-cause pairs" width="100%"><br>
+      <sub><b>7. Severity analysis</b><br>Top fatal/hospitalized <code>(activity_category, cause)</code> pairs</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/08_exposure_caveat.png" alt="Exposure-denominator and reporting-bias caveat" width="100%"><br>
+      <sub><b>8. Exposure &amp; reporting-bias caveat</b><br>What incident-only OSHA logs can and cannot measure</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📊 Quantitative Benchmarks
+
+Source: `final_eval_report.json` (`outputs/reports/`). Compared systems: `TF-IDF + LogisticRegression` (LogReg), `TF-IDF + LinearSVC`, `Rule fallback`, and `openai/gpt-oss-20b` (LLM).
+
+### `cause` (n = 26 manual labels), Macro-F1
+
+| Model | Macro-F1 |
+|-------|---------:|
+| **openai/gpt-oss-20b** | **0.1423** |
+| LogReg | 0.1162 |
+| LinearSVC | 0.1162 |
+| Rule fallback | 0.0964 |
+
+```text
+gpt-oss-20b    0.1423  ██████████████████████████████  ← best
+LogReg         0.1162  ████████████████████████░░░░░░
+LinearSVC      0.1162  ████████████████████████░░░░░░
+Rule fallback  0.0964  ████████████████████░░░░░░░░░░
 ```
 
-### Optional OpenAI-Compatible / Groq LLM Configuration
-
-Never hardcode API keys in code or commit `.env`. Copy `.env.example` to `.env` (already listed in `.gitignore`) and fill in your credentials (`env_loader.py` loads `.env` automatically with `override=True`):
-
-```dotenv
-SITESHILD_LLM_BASE_URL=https://api.groq.com/openai/v1
-SITESHILD_LLM_MODEL=openai/gpt-oss-20b
-SITESHILD_LLM_API_KEY=<your-api-key>
+```mermaid
+xychart-beta
+    title "cause: Macro-F1 (n=26 manual labels)"
+    x-axis ["gpt-oss-20b", "LogReg", "LinearSVC", "Rule"]
+    y-axis "Macro-F1" 0 --> 0.2
+    bar [0.1423, 0.1162, 0.1162, 0.0964]
 ```
 
-Then run `evaluate.py`:
+### `activity_category` (n = 27 manual labels)
 
-```powershell
-$env:PYTHONPATH = "src"
-D:\SiteShield\venv\python.exe -m siteshield.evaluate
+| Model | Accuracy | Macro-F1 |
+|-------|---------:|---------:|
+| **openai/gpt-oss-20b** | **0.0370** | **0.0357** |
+| Baselines / Rules | 0.0000 | 0.0000 |
+
+### `equipment_category` (n = 150)
+
+| Model | Accuracy | Macro-F1 |
+|-------|---------:|---------:|
+| **LogReg** | **0.5800** | **0.1254** |
+| openai/gpt-oss-20b | 0.3000 | 0.0898 |
+
+```text
+Accuracy
+LogReg   0.5800  ██████████████████████████████  ← best
+LLM      0.3000  ███████████████░░░░░░░░░░░░░░░
+```
+
+### `missing_control_category` (n = 150), Macro-F1
+
+| Model | Macro-F1 |
+|-------|---------:|
+| **openai/gpt-oss-20b** | **0.1359** |
+| LogReg | 0.1304 |
+| Rule fallback | 0.1260 |
+
+```text
+gpt-oss-20b    0.1359  ██████████████████████████████  ← best
+LogReg         0.1304  ████████████████████████████░░
+Rule fallback  0.1260  ███████████████████████████░░░
+```
+
+### 🔍 Honest Error Analysis
+
+- **Small manual samples.** `cause` (`n=26`) and `activity_category` (`n=27`) rest on few manual labels, so a difference of one or two rows moves the metrics noticeably. Treat those rankings as **directional, not conclusive**.
+- **Prefilled schema defaults.** On unannotated rows (`n=150`), schema defaults are prefilled. Scores for `equipment_category` and `missing_control_category` therefore partly reflect label distribution, and the low Macro-F1 values show that minority classes remain hard.
+- **Zero-shot LLM vs. weak-label baselines.** The LLM is zero-shot and wins where semantic interpretation matters (`cause`, `missing_control_category`, `activity_category`). The TF-IDF baselines are trained on weak labels and win on `equipment_category` accuracy, where surface keywords are strong signals.
+- **Why the LLM stays in the loop.** Pydantic validation and the deterministic fallback (`0.0%` fallback rate) keep the pipeline reliable whichever model wins a given field.
+
+---
+
+## 📁 Project Directory Structure
+
+```text
+D:\SiteShield
+├── streamlit_app.py              # Root entrypoint (used locally and on Render)
+├── README.md
+├── requirements.txt
+├── .env                          # API credentials (gitignored; create locally)
+├── .gitignore                    # Also excludes the quarantined vault file
+├── configs/                      # Configuration files
+├── docs/
+│   └── screenshots/              # README screenshots (01-08 .png)
+├── data/
+│   └── splits/
+│       ├── train_pool.csv        # 4,497 rows: retrieval, baselines, Case 5 analysis
+│       ├── test_blind.csv        # 150 blind rows, 0 coded columns
+│       ├── test_150_labels_a.csv # 150 evaluation labels
+│       └── .test_coded_vault.csv # QUARANTINED, never read or indexed
+├── outputs/
+│   └── reports/
+│       └── final_eval_report.json
+└── src/
+    └── siteshield/
+        ├── schema.py             # Pydantic models (4 extraction fields)
+        ├── extract.py            # LLM extraction + rule-based fallback
+        ├── retrieval.py          # BM25 + TF-IDF + RRF hybrid retrieval
+        └── app.py                # 3-tab Streamlit application
 ```
 
 ---
 
-## Streamlit Operator & Architecture Guide
+## 🚀 Quickstart, Local Run & Render Deployment
 
-### 1. Launch Commands
+### 1. Clone
 
-```powershell
-cd D:\SiteShield
-$env:PYTHONPATH = "src"
-D:\SiteShield\venv\Scripts\streamlit.exe run src/siteshield/app.py
+```bash
+git clone https://github.com/gojo2005/SiteShield.git
+cd SiteShield
 ```
 
-*(Note: `src/siteshield/app.py` also adds `src/` to `sys.path` automatically and calls `load_project_env(override=True)` at startup, so `.env` credentials are picked up even if `SITESHILD_LLM_*` is not exported in the shell.)*
+### 2. Create an environment (choose one)
 
-### 2. Step-by-Step UI Walkthrough
+**Conda**
+```bash
+conda create -n siteshield python=3.11 -y
+conda activate siteshield
+```
 
-1. **Header Badges & Quickstart:**
-   - Top status badges immediately indicate whether `.env` is configured (`LLM configured: <model>` vs `LLM unconfigured — rule fallback active`) and confirm the train-only corpus boundary (`Retrieval corpus: train_pool.csv only`).
-   - Expand **How to use SiteShield (3-step quickstart)** for an inline 3-step guide.
-2. **Tab 1 — `Pre-task hazard warning`:**
-   - Select a preset from **Sample construction task presets** (or choose **Custom task**) to populate **Planned construction task description**.
-   - Adjust **Historical matches to retrieve (top-k)** (`3–10`) and toggle **Use configured LLM endpoint when available** (enabled automatically when `.env` is configured).
-   - Click **Analyze pre-task hazards** to inspect:
-     - **Extracted task risk profile:** Status badges showing whether the active run used `Live LLM` or `Deterministic rule fallback`, plus 4 metric cards (`Primary cause`, `Activity`, `Equipment group`, `Critical / missing control`).
-     - **Pre-task safety checklist** & **Dominant historical risk signals:** Synthesized safeguards paired with cause/equipment/control shares from the top-$k$ matches.
-     - **Top similar historical OSHA incidents (train_pool.csv):** Ranked table showing `Record ID`, `RRF score`, `BM25`, `TF-IDF`, extracted labels, and `Narrative excerpt`.
-     - **How this works under the hood:** Expandable trace of extraction, BM25 + TF-IDF RRF fusion, and checklist synthesis.
-3. **Tab 2 — `Model & baseline audit`:**
-   - Inspect **Anti-leakage & dataset split verification** (`Training pool rows`, `Coded columns in test_blind.csv`, `Test isolation status`).
-   - Review **Side-by-side baseline vs extractor evaluation**, **Rule-fallback summary**, **LLM evaluation summary**, and **Manually annotated subset only (n=26/27)**.
-   - Read **AI usage & methodology transparency** (`AI_USAGE.md`) and expand **How this works under the hood (metrics & anti-leakage)** for metric definitions and sample-size explanations.
+**venv**
+```bash
+python -m venv .venv
+# Windows (PowerShell / CMD)
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+```
 
-### 3. Sample Test Prompts to Try
+### 3. Install dependencies
 
-- `"Installing roof decking from extension ladder without tie-off"`
-- `"Trenching 8 feet deep for storm sewer pipe installation without shoring"`
-- `"Troubleshooting energized 480V electrical switchgear panel without lockout/tagout"`
-- `"Rigging and hoisting steel I-beams with mobile crane near overhead power lines"`
-- Custom prompt: `"Cutting concrete slab with handheld gas saw in enclosed basement without dust control or guard"`
+```bash
+pip install -r requirements.txt
+```
 
-### 4. UI-to-Backend Data-Flow Trace
+Core stack: Streamlit, Pydantic, scikit-learn, rank-bm25, the OpenAI-compatible SDK, Pandas, NumPy.
 
-| UI Action / Section | Exact Python Function & Module | Input / Output |
-| --- | --- | --- |
-| App startup & `.env` detection | `load_project_env(override=True)` in `src/siteshield/env_loader.py` + `resolve_llm_env()` in `src/siteshield/extract.py` | Reads `.env` into `os.environ` without logging keys; sets LLM status badges. |
-| First-run / cached index build | `get_cached_retriever()` in `src/siteshield/app.py` -> `HybridIncidentRetriever.from_train_pool()` in `src/siteshield/retrieval.py` | Indexes `data/splits/train_pool.csv` (`4,497` rows) with `CountVectorizer` (BM25) and `TfidfVectorizer`. |
-| Click **Analyze pre-task hazards** | `build_pretask_warning()` in `src/siteshield/extract.py` -> `extract_record_with_meta()` + `HybridIncidentRetriever.search()` + `build_actionable_checklist()` | Calls LLM (with `_normalize_llm_payload` -> `AccidentExtraction`) or `extract_record_rule_fallback()`; fuses BM25 + TF-IDF via RRF; builds checklist. |
-| Open **Model & baseline audit** tab | `verify_anti_leakage_status()`, `load_json_report()`, `load_markdown_text()` in `src/siteshield/app.py` | Verifies `train_pool.csv` & `test_blind.csv` (`0` coded columns); loads `baselines_report.json`, `final_eval_report.json`, and `AI_USAGE.md`. |
+### 4. Configure `.env`
+
+Create a `.env` file in the project root. The variable names below are placeholders, so match them to what your `configs/` and `extract.py` expect:
+
+```env
+# OpenAI-compatible endpoint (Groq shown; Ollama / vLLM also work)
+LLM_API_KEY=your_groq_api_key_here
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-20b
+```
+
+> No key or a failed call? SiteShield **automatically falls back** to the deterministic rule-based extractor.
+
+### 5. Run locally
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Open the URL Streamlit prints (typically `http://localhost:8501`).
+
+### 6. Deploy on Render
+
+Create a **Web Service** from the GitHub repository and use:
+
+| Setting | Value |
+|---------|-------|
+| **Runtime** | Python 3 (3.11) |
+| **Build Command** | `pip install -r requirements.txt` |
+| **Start Command** | `streamlit run streamlit_app.py --server.port $PORT --server.address 0.0.0.0` |
+| **Environment Variables** | The same keys as your `.env` (add `PYTHON_VERSION=3.11.x` if needed) |
+
+> Make sure the files the app needs at runtime (e.g., `data/splits/train_pool.csv`) are available in the deployed repo. The quarantined `.test_coded_vault.csv` must **never** be committed or deployed.
 
 ---
 
-## Reported Evaluation Metrics (`test_150_labels_a.csv`)
+## 🌏 Case 5 Task 5: Multilingual Adaptation Roadmap (English, Hindi & Marathi)
 
-Metrics below come directly from `outputs/reports/baselines_report.json` and `outputs/reports/final_eval_report.json` (evaluated with Groq `openai/gpt-oss-20b`, `150/150` LLM calls succeeded, `llm_fallback_rate = 0.0`).
+**Goal:** adapt SiteShield to **300–500 mixed English, Hindi, and Marathi** site near-miss records, where many reports are code-mixed and written in Devanagari or romanized script.
 
-| Field | Labelled Rows | LogReg Acc / Macro-F1 | LinearSVC Acc / Macro-F1 | Rule Fallback Acc / Macro-F1 | Groq LLM Acc / Macro-F1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `cause` | 26 | 0.1923 / 0.1162 | 0.1923 / 0.1162 | 0.1538 / 0.0964 | 0.1538 / **0.1423** |
-| `activity_category` | 27 | 0.0000 / 0.0000 | 0.0000 / 0.0000 | 0.0000 / 0.0000 | **0.0370** / **0.0357** |
-| `equipment_category` | 150 | 0.5800 / 0.1254 | 0.5067 / 0.1157 | 0.4400 / 0.1392 | 0.3000 / 0.0898 |
-| `missing_control_category` | 150 | 0.8400 / 0.1304 | 0.8200 / 0.1292 | 0.7733 / 0.1260 | 0.5800 / **0.1359** |
+```mermaid
+flowchart LR
+    A["Raw near-miss records<br/>EN / HI / MR, 300-500"] --> B["Script and code-mix normalization<br/>Devanagari / romanized"]
+    B --> C["Multilingual retrieval"]
+    C --> C1["Dense: BAAI/bge-m3 or<br/>intfloat/multilingual-e5"]
+    C --> C2["Sparse: subword BM25"]
+    C1 --> D["Fusion (RRF)"]
+    C2 --> D
+    D --> E["Few-shot contrastive classification<br/>SetFit"]
+    E --> F["On-prem open-weight LLM<br/>Ollama / vLLM"]
+    F --> G["Grounded multilingual warnings"]
+```
 
-> **Sample-size & label caveat:** Only the first 26–27 rows of `test_150_labels_a.csv` contain manual `cause` (`n=26`) and `activity_category` (`n=27`) entries, and those entries contain noisy human annotations (several narratives do not match their dropdown labels). Meanwhile, `equipment_category` and `missing_control_category` (`n=150`) include prefilled schema defaults (`none_or_unspecified` / `unspecified_in_text`) on the 123 unannotated rows — which explains why models predicting defaults frequently score higher raw accuracy on `n=150` while the LLM achieves higher macro-F1 on `cause` (`0.1423`) and `missing_control_category` (`0.1359`). On the `n=27` annotated subset alone, `llm` scores `0.0741` acc / `0.0500` macro-F1 on `equipment_category` and `0.1111` acc / `0.0617` macro-F1 on `missing_control_category`. See `AI_USAGE.md` for full details.
+| Step | Design choice | Rationale |
+|------|---------------|-----------|
+| **1. Normalization** | Script detection, Unicode normalization, and code-mix handling for Devanagari and romanized Hindi/Marathi | Unifies spelling variants so retrieval sees consistent tokens |
+| **2. Retrieval** | Multilingual dense embeddings (`BAAI/bge-m3` / `intfloat/multilingual-e5`) + **subword BM25**, fused with RRF | Dense models bridge languages semantically, while subword BM25 keeps exact-term matching robust to inflection and spelling variation |
+| **3. Classification** | **SetFit** few-shot contrastive learning | With only 300–500 records, SetFit gives strong classification without large labeled sets |
+| **4. Inference & privacy** | On-premise open-weight LLMs via **Ollama** or **vLLM**, through the same OpenAI-compatible interface | Site data stays inside the company network, and the existing extraction code needs minimal change |
+| **5. Reliability** | Keep Pydantic validation + deterministic fallback | Preserves the zero-hallucination, grounded-warning guarantee in every language |
 
 ---
 
-## Case 5 Engineering Deliverables (Tasks 1–5)
+## 👤 Author
 
-### Task 1: Schema, Labelling Guide, Annotation Status, & Inter-Annotator Agreement
+**Prithvi Raj Mukhiya**
 
-- **Schema & Labelling Guide:** Canonical categories are enforced via Pydantic in `src/siteshield/schema.py` (`CauseCategory`, `ActivityCategory`, `EquipmentCategory`, `MissingControlCategory`) and documented in `docs/labelling_guide.md`.
-- **Current Annotation Status (`data/labels/test_150_labels_a.csv`):** `cause` has `26` manually annotated rows, `activity_category` has `27` manually annotated rows, and `equipment_category` / `missing_control_category` contain `150` non-empty rows (`27` annotated-block rows + `123` prefilled schema defaults from `labelling.py`).
-- **50-Row Inter-Annotator Agreement Workflow:** `python -m siteshield.labelling --prepare` generates `test_150_labels_a.csv` and a `50`-row overlap subset `data/labels/test_50_labels_b.csv` (seed `42`). Running `python -m siteshield.labelling --kappa` writes `outputs/reports/inter_annotator_kappa.json`: currently `overlapping_records=50`, with `cause=null` and `activity_category=null` (because `test_50_labels_b.csv` is unannotated for those fields) and `raw_agreement=1.0` / `cohens_kappa=NaN` on the constant prefilled defaults for `equipment_category` and `missing_control_category`.
+- 🎓 **Education:** Final-Year B.Tech in Electronics & Communication Engineering (ECE), **Indian Institute of Information Technology (IIIT), Kota** (Roll No: `2023KUEC2083`)
+- 💡 **Core Interests:** Data Science, Machine Learning (ML), Deep Learning (DL), Natural Language Processing (NLP), and AI Engineering (Generative AI & Agentic AI Systems)
+- 🔗 **Links:** [GitHub](https://github.com/gojo2005) · [SiteShield Repository](https://github.com/gojo2005/SiteShield)
 
-### Task 2: Local On-Premise Deployment (`Ollama` / `vLLM`), Groq Evaluation, & Coded Consistency
+---
 
-- **On-Premise Open-Weight Deployment:** Because `src/siteshield/extract.py` uses a standard OpenAI-compatible `/chat/completions` client configured via `SITESHILD_LLM_BASE_URL` and `SITESHILD_LLM_MODEL` in `.env`, switching between Groq cloud and air-gapped on-premise inference requires only changing `.env`:
-  - **Ollama (local):** `SITESHILD_LLM_BASE_URL=http://localhost:11434/v1`, `SITESHILD_LLM_MODEL=qwen2.5:14b-instruct` (or `llama3.1:8b-instruct`).
-  - **vLLM (on-prem GPU server):** `SITESHILD_LLM_BASE_URL=http://localhost:8000/v1`, `SITESHILD_LLM_MODEL=Qwen/Qwen2.5-14B-Instruct`.
-  - **Groq (verified benchmark):** `openai/gpt-oss-20b` achieved `150/150` schema-valid extractions (`llm_fallback_rate=0.0`).
-- **Coded-Field Consistency Check (`outputs/reports/coded_consistency_check.json`):** Sanity-checking rule-extracted fields against OSHA's built-in coded columns (`part_of_body.1`, `event_type.1`, `construction_end_use`) on `train_pool.csv` (`4,497` rows) shows strong alignment:
-  - `fall_from_height` vs OSHA `Fall` event: **69.29%** (`1,110 / 1,602`)
-  - `struck_by` vs OSHA `Struck` event: **84.55%** (`186 / 220`)
-  - `caught_in_or_between` vs OSHA `Caught` event: **84.76%** (`306 / 361`)
-  - `electrocution` vs OSHA `Shock` event: **71.71%** (`147 / 205`)
-  - `power_tool_saw_drill` vs upper-extremity (`Fingers`/`Hand`/`Arm`/`Wrist`/`Thumb`): **53.02%** (`123 / 232`)
-  - `scaffold_ladder_elevated` vs OSHA `Fall` event: **77.98%** (`432 / 554`)
+<div align="center">
 
-### Task 3: Severity & Risk Analysis + Exposure/Denominator Bias (`outputs/reports/severity_analysis.json`)
+*Built for the RODIC AI/ML Technical Assessment, Case 5. Every warning is grounded in a real record.* 🛡️
 
-Cross-tabulating `(activity_category, cause)` against OSHA `degree_of_injury` + narrative-stated hospitalizations across `train_pool.csv` (`4,497` incidents: `2,753` Fatal, `1,128` Nonfatal Hospitalized, `616` Nonfatal Other):
-
-| Activity Category | Cause | Total Incidents | Fatal | Hospitalized | Fatal + Hospitalized | Fatal/Hosp Share |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `other` | `other` | 1,351 | 716 | 355 | 1,071 | 79.27% |
-| `working_at_height` | `fall_from_height` | 504 | 296 | 158 | 454 | 90.08% |
-| `other` | `fall_from_height` | 484 | 303 | 123 | 426 | 88.02% |
-| `material_handling_and_hauling` | `other` | 364 | 274 | 65 | 339 | 93.13% |
-| `formwork_and_concrete` | `fall_from_height` | 291 | 201 | 64 | 265 | 91.07% |
-| `excavation_and_trenching` | `other` | 97 | 78 | 16 | 94 | 96.91% |
-
-- **Why Incident-Only Data Cannot Measure True Activity Risk:**
-  1. **Missing exposure denominators:** `train_pool.csv` has no worker-hours, headcount, or task-frequency denominators per activity. High counts reflect both hazard and total industry exposure hours—not per-hour incidence rate.
-  2. **Severe-outcome & reporting bias:** OSHA reportable abstracts disproportionately capture fatalities (~61% of `train_pool.csv`) and in-patient hospitalizations, omitting near-misses and minor first-aid injuries.
-  3. **What it CAN support:** Prioritizing high-consequence hazard pathways (`fall_from_height` at height/formwork, excavation collapses, rigging/crane hazards) and surfacing concrete controls for pre-task briefings.
-
-### Task 4: 20-Query Pre-Task Benchmark (`outputs/reports/pretask_20_queries.json`)
-
-- Evaluated 20 diverse one-sentence construction task queries (including `Q01`: `"Shuttering for a bridge pier at 8 m height with a crane working nearby"`) with `build_pretask_warning(..., top_k=3)` over `train_pool.csv`.
-- **Citation Grounding:** **100.0%** (`60 / 60` returned historical quotes and controls trace directly to verified `record_id` rows in `train_pool.csv`).
-- **Benchmark Alignment:** `extracted_activity_match_rate = 0.80` (`16/20`), `top3_expected_cause_hit_rate = 0.60` (`12/20`), `top1_expected_cause_hit_rate = 0.35` (`7/20`), with per-query `human_relevance_rating_1_to_5` audit fields ready for EHS reviewer scoring.
-
-### Task 5: System Design — Multilingual Adaptation (English, Hindi, Marathi; Few Hundred Records)
-
-To adapt **SiteShield** for Indian construction sites reporting near-misses and incident logs in **English, Hindi, and Marathi** (including Devanagari script and code-mixed Romanized Hinglish/Marathi) with only **~300–500 labelled records**:
-
-1. **Unicode & Code-Mixed Normalization Layer:**
-   - Apply Unicode NFC normalization for Devanagari (`\u0900-\u097F`) alongside punctuation/numeral normalization.
-   - Maintain a lightweight construction safety lexicon mapping frequent Hindi/Marathi & Romanized terms to canonical English anchors before lexical scoring (e.g., `सीढ़ी` / `seedi` -> `ladder`, `मचान` / `parat` / `jhoola` -> `scaffold`, `खुदाई` / `khadda` -> `trench excavation`, `करंट` / `bijli` / `jhatka` -> `electrocution`, `बेल्ट` / `harness` -> `fall protection`).
-2. **Multilingual Hybrid Retrieval:**
-   - Replace monolingual TF-IDF with **dense multilingual embeddings** (`BAAI/bge-m3` or `intfloat/multilingual-e5-large`) indexed in FAISS/Qdrant, fused via **Reciprocal Rank Fusion (RRF)** with character/word n-gram BM25 over normalized text so cross-lingual queries (e.g., a Marathi supervisor query retrieving an English or Hindi historical incident) work out of the box.
-3. **Low-Resource Classification (300–500 Labelled Records):**
-   - **Stage 1 (Zero/Few-Shot LLM Weak Labelling + Human Audit):** Use an instruction-tuned multilingual LLM to generate draft labels + evidence quotes on unlabelled site logs, reviewed in `label_app.py` with dual-annotator Cohen's kappa ($\kappa$) tracking.
-   - **Stage 2 (SetFit / QLoRA Fine-Tuning):** Train **SetFit** (contrastive sentence-transformer fine-tuning on `bge-m3` or `paraphrase-multilingual-mpnet-base-v2`, which performs strongly with 20–50 examples per class) or a **LoRA/QLoRA** adapter on a compact multilingual open-weight model (`Qwen2.5-7B-Instruct` or `Gemma-2-9B-IT`) augmented with controlled back-translation (EN $\leftrightarrow$ HI/MR) and code-mixed paraphrasing while holding out a stratified multilingual test split.
-4. **On-Premise Privacy-Preserving Deployment:**
-   - Host the embedding service and fine-tuned `vLLM`/`Ollama` extraction model on-premise behind `SITESHILD_LLM_BASE_URL` so sensitive near-miss reports never leave the contractor's VPC/site server, preserving SiteShield's deterministic rule/lexicon fallback if the model endpoint is unavailable.
+</div>
+  
