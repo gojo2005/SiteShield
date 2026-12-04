@@ -1,0 +1,714 @@
+{
+  "corpus_source": "data/splits/train_pool.csv",
+  "total_incidents": 4497,
+  "degree_of_injury_counts": {
+    "Fatal": 2753,
+    "Nonfatal": 1744
+  },
+  "severity_bucket_counts": {
+    "Fatal": 2753,
+    "Nonfatal (Hospitalized)": 1128,
+    "Nonfatal (Other / Unspecified)": 616
+  },
+  "top_fatal_or_hospitalized_pairs": [
+    {
+      "activity_category": "other",
+      "cause": "other",
+      "total_incidents": 1351,
+      "fatal_count": 716,
+      "hospitalized_count": 355,
+      "fatal_or_hospitalized_count": 1071,
+      "nonfatal_other_count": 280,
+      "fatality_share_in_incidents": 0.53,
+      "fatal_or_hosp_share_in_incidents": 0.7927
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "fall_from_height",
+      "total_incidents": 504,
+      "fatal_count": 296,
+      "hospitalized_count": 158,
+      "fatal_or_hospitalized_count": 454,
+      "nonfatal_other_count": 50,
+      "fatality_share_in_incidents": 0.5873,
+      "fatal_or_hosp_share_in_incidents": 0.9008
+    },
+    {
+      "activity_category": "other",
+      "cause": "fall_from_height",
+      "total_incidents": 484,
+      "fatal_count": 303,
+      "hospitalized_count": 123,
+      "fatal_or_hospitalized_count": 426,
+      "nonfatal_other_count": 58,
+      "fatality_share_in_incidents": 0.626,
+      "fatal_or_hosp_share_in_incidents": 0.8802
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "other",
+      "total_incidents": 364,
+      "fatal_count": 274,
+      "hospitalized_count": 65,
+      "fatal_or_hospitalized_count": 339,
+      "nonfatal_other_count": 25,
+      "fatality_share_in_incidents": 0.7527,
+      "fatal_or_hosp_share_in_incidents": 0.9313
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "fall_from_height",
+      "total_incidents": 291,
+      "fatal_count": 201,
+      "hospitalized_count": 64,
+      "fatal_or_hospitalized_count": 265,
+      "nonfatal_other_count": 26,
+      "fatality_share_in_incidents": 0.6907,
+      "fatal_or_hosp_share_in_incidents": 0.9107
+    },
+    {
+      "activity_category": "other",
+      "cause": "caught_in_or_between",
+      "total_incidents": 213,
+      "fatal_count": 52,
+      "hospitalized_count": 93,
+      "fatal_or_hospitalized_count": 145,
+      "nonfatal_other_count": 68,
+      "fatality_share_in_incidents": 0.2441,
+      "fatal_or_hosp_share_in_incidents": 0.6808
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "fall_from_height",
+      "total_incidents": 139,
+      "fatal_count": 98,
+      "hospitalized_count": 29,
+      "fatal_or_hospitalized_count": 127,
+      "nonfatal_other_count": 12,
+      "fatality_share_in_incidents": 0.705,
+      "fatal_or_hosp_share_in_incidents": 0.9137
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "other",
+      "total_incidents": 104,
+      "fatal_count": 75,
+      "hospitalized_count": 23,
+      "fatal_or_hospitalized_count": 98,
+      "nonfatal_other_count": 6,
+      "fatality_share_in_incidents": 0.7212,
+      "fatal_or_hosp_share_in_incidents": 0.9423
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "other",
+      "total_incidents": 97,
+      "fatal_count": 78,
+      "hospitalized_count": 16,
+      "fatal_or_hospitalized_count": 94,
+      "nonfatal_other_count": 3,
+      "fatality_share_in_incidents": 0.8041,
+      "fatal_or_hosp_share_in_incidents": 0.9691
+    },
+    {
+      "activity_category": "other",
+      "cause": "struck_by",
+      "total_incidents": 98,
+      "fatal_count": 77,
+      "hospitalized_count": 13,
+      "fatal_or_hospitalized_count": 90,
+      "nonfatal_other_count": 8,
+      "fatality_share_in_incidents": 0.7857,
+      "fatal_or_hosp_share_in_incidents": 0.9184
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "electrocution",
+      "total_incidents": 92,
+      "fatal_count": 78,
+      "hospitalized_count": 10,
+      "fatal_or_hospitalized_count": 88,
+      "nonfatal_other_count": 4,
+      "fatality_share_in_incidents": 0.8478,
+      "fatal_or_hosp_share_in_incidents": 0.9565
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "struck_by",
+      "total_incidents": 86,
+      "fatal_count": 59,
+      "hospitalized_count": 20,
+      "fatal_or_hospitalized_count": 79,
+      "nonfatal_other_count": 7,
+      "fatality_share_in_incidents": 0.686,
+      "fatal_or_hosp_share_in_incidents": 0.9186
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "fall_from_height",
+      "total_incidents": 67,
+      "fatal_count": 48,
+      "hospitalized_count": 16,
+      "fatal_or_hospitalized_count": 64,
+      "nonfatal_other_count": 3,
+      "fatality_share_in_incidents": 0.7164,
+      "fatal_or_hosp_share_in_incidents": 0.9552
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "other",
+      "total_incidents": 74,
+      "fatal_count": 43,
+      "hospitalized_count": 20,
+      "fatal_or_hospitalized_count": 63,
+      "nonfatal_other_count": 11,
+      "fatality_share_in_incidents": 0.5811,
+      "fatal_or_hosp_share_in_incidents": 0.8514
+    },
+    {
+      "activity_category": "lifting_and_crane_ops",
+      "cause": "fall_from_height",
+      "total_incidents": 65,
+      "fatal_count": 45,
+      "hospitalized_count": 14,
+      "fatal_or_hospitalized_count": 59,
+      "nonfatal_other_count": 6,
+      "fatality_share_in_incidents": 0.6923,
+      "fatal_or_hosp_share_in_incidents": 0.9077
+    }
+  ],
+  "top_fatal_pairs": [
+    {
+      "activity_category": "other",
+      "cause": "other",
+      "total_incidents": 1351,
+      "fatal_count": 716,
+      "hospitalized_count": 355,
+      "fatal_or_hospitalized_count": 1071,
+      "nonfatal_other_count": 280,
+      "fatality_share_in_incidents": 0.53,
+      "fatal_or_hosp_share_in_incidents": 0.7927
+    },
+    {
+      "activity_category": "other",
+      "cause": "fall_from_height",
+      "total_incidents": 484,
+      "fatal_count": 303,
+      "hospitalized_count": 123,
+      "fatal_or_hospitalized_count": 426,
+      "nonfatal_other_count": 58,
+      "fatality_share_in_incidents": 0.626,
+      "fatal_or_hosp_share_in_incidents": 0.8802
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "fall_from_height",
+      "total_incidents": 504,
+      "fatal_count": 296,
+      "hospitalized_count": 158,
+      "fatal_or_hospitalized_count": 454,
+      "nonfatal_other_count": 50,
+      "fatality_share_in_incidents": 0.5873,
+      "fatal_or_hosp_share_in_incidents": 0.9008
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "other",
+      "total_incidents": 364,
+      "fatal_count": 274,
+      "hospitalized_count": 65,
+      "fatal_or_hospitalized_count": 339,
+      "nonfatal_other_count": 25,
+      "fatality_share_in_incidents": 0.7527,
+      "fatal_or_hosp_share_in_incidents": 0.9313
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "fall_from_height",
+      "total_incidents": 291,
+      "fatal_count": 201,
+      "hospitalized_count": 64,
+      "fatal_or_hospitalized_count": 265,
+      "nonfatal_other_count": 26,
+      "fatality_share_in_incidents": 0.6907,
+      "fatal_or_hosp_share_in_incidents": 0.9107
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "fall_from_height",
+      "total_incidents": 139,
+      "fatal_count": 98,
+      "hospitalized_count": 29,
+      "fatal_or_hospitalized_count": 127,
+      "nonfatal_other_count": 12,
+      "fatality_share_in_incidents": 0.705,
+      "fatal_or_hosp_share_in_incidents": 0.9137
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "other",
+      "total_incidents": 97,
+      "fatal_count": 78,
+      "hospitalized_count": 16,
+      "fatal_or_hospitalized_count": 94,
+      "nonfatal_other_count": 3,
+      "fatality_share_in_incidents": 0.8041,
+      "fatal_or_hosp_share_in_incidents": 0.9691
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "electrocution",
+      "total_incidents": 92,
+      "fatal_count": 78,
+      "hospitalized_count": 10,
+      "fatal_or_hospitalized_count": 88,
+      "nonfatal_other_count": 4,
+      "fatality_share_in_incidents": 0.8478,
+      "fatal_or_hosp_share_in_incidents": 0.9565
+    },
+    {
+      "activity_category": "other",
+      "cause": "struck_by",
+      "total_incidents": 98,
+      "fatal_count": 77,
+      "hospitalized_count": 13,
+      "fatal_or_hospitalized_count": 90,
+      "nonfatal_other_count": 8,
+      "fatality_share_in_incidents": 0.7857,
+      "fatal_or_hosp_share_in_incidents": 0.9184
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "other",
+      "total_incidents": 104,
+      "fatal_count": 75,
+      "hospitalized_count": 23,
+      "fatal_or_hospitalized_count": 98,
+      "nonfatal_other_count": 6,
+      "fatality_share_in_incidents": 0.7212,
+      "fatal_or_hosp_share_in_incidents": 0.9423
+    }
+  ],
+  "full_activity_cause_crosstab": [
+    {
+      "activity_category": "other",
+      "cause": "other",
+      "total_incidents": 1351,
+      "fatal_count": 716,
+      "hospitalized_count": 355,
+      "fatal_or_hospitalized_count": 1071,
+      "nonfatal_other_count": 280,
+      "fatality_share_in_incidents": 0.53,
+      "fatal_or_hosp_share_in_incidents": 0.7927
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "fall_from_height",
+      "total_incidents": 504,
+      "fatal_count": 296,
+      "hospitalized_count": 158,
+      "fatal_or_hospitalized_count": 454,
+      "nonfatal_other_count": 50,
+      "fatality_share_in_incidents": 0.5873,
+      "fatal_or_hosp_share_in_incidents": 0.9008
+    },
+    {
+      "activity_category": "other",
+      "cause": "fall_from_height",
+      "total_incidents": 484,
+      "fatal_count": 303,
+      "hospitalized_count": 123,
+      "fatal_or_hospitalized_count": 426,
+      "nonfatal_other_count": 58,
+      "fatality_share_in_incidents": 0.626,
+      "fatal_or_hosp_share_in_incidents": 0.8802
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "other",
+      "total_incidents": 364,
+      "fatal_count": 274,
+      "hospitalized_count": 65,
+      "fatal_or_hospitalized_count": 339,
+      "nonfatal_other_count": 25,
+      "fatality_share_in_incidents": 0.7527,
+      "fatal_or_hosp_share_in_incidents": 0.9313
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "fall_from_height",
+      "total_incidents": 291,
+      "fatal_count": 201,
+      "hospitalized_count": 64,
+      "fatal_or_hospitalized_count": 265,
+      "nonfatal_other_count": 26,
+      "fatality_share_in_incidents": 0.6907,
+      "fatal_or_hosp_share_in_incidents": 0.9107
+    },
+    {
+      "activity_category": "other",
+      "cause": "caught_in_or_between",
+      "total_incidents": 213,
+      "fatal_count": 52,
+      "hospitalized_count": 93,
+      "fatal_or_hospitalized_count": 145,
+      "nonfatal_other_count": 68,
+      "fatality_share_in_incidents": 0.2441,
+      "fatal_or_hosp_share_in_incidents": 0.6808
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "fall_from_height",
+      "total_incidents": 139,
+      "fatal_count": 98,
+      "hospitalized_count": 29,
+      "fatal_or_hospitalized_count": 127,
+      "nonfatal_other_count": 12,
+      "fatality_share_in_incidents": 0.705,
+      "fatal_or_hosp_share_in_incidents": 0.9137
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "other",
+      "total_incidents": 104,
+      "fatal_count": 75,
+      "hospitalized_count": 23,
+      "fatal_or_hospitalized_count": 98,
+      "nonfatal_other_count": 6,
+      "fatality_share_in_incidents": 0.7212,
+      "fatal_or_hosp_share_in_incidents": 0.9423
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "other",
+      "total_incidents": 97,
+      "fatal_count": 78,
+      "hospitalized_count": 16,
+      "fatal_or_hospitalized_count": 94,
+      "nonfatal_other_count": 3,
+      "fatality_share_in_incidents": 0.8041,
+      "fatal_or_hosp_share_in_incidents": 0.9691
+    },
+    {
+      "activity_category": "other",
+      "cause": "struck_by",
+      "total_incidents": 98,
+      "fatal_count": 77,
+      "hospitalized_count": 13,
+      "fatal_or_hospitalized_count": 90,
+      "nonfatal_other_count": 8,
+      "fatality_share_in_incidents": 0.7857,
+      "fatal_or_hosp_share_in_incidents": 0.9184
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "electrocution",
+      "total_incidents": 92,
+      "fatal_count": 78,
+      "hospitalized_count": 10,
+      "fatal_or_hospitalized_count": 88,
+      "nonfatal_other_count": 4,
+      "fatality_share_in_incidents": 0.8478,
+      "fatal_or_hosp_share_in_incidents": 0.9565
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "struck_by",
+      "total_incidents": 86,
+      "fatal_count": 59,
+      "hospitalized_count": 20,
+      "fatal_or_hospitalized_count": 79,
+      "nonfatal_other_count": 7,
+      "fatality_share_in_incidents": 0.686,
+      "fatal_or_hosp_share_in_incidents": 0.9186
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "fall_from_height",
+      "total_incidents": 67,
+      "fatal_count": 48,
+      "hospitalized_count": 16,
+      "fatal_or_hospitalized_count": 64,
+      "nonfatal_other_count": 3,
+      "fatality_share_in_incidents": 0.7164,
+      "fatal_or_hosp_share_in_incidents": 0.9552
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "other",
+      "total_incidents": 74,
+      "fatal_count": 43,
+      "hospitalized_count": 20,
+      "fatal_or_hospitalized_count": 63,
+      "nonfatal_other_count": 11,
+      "fatality_share_in_incidents": 0.5811,
+      "fatal_or_hosp_share_in_incidents": 0.8514
+    },
+    {
+      "activity_category": "lifting_and_crane_ops",
+      "cause": "fall_from_height",
+      "total_incidents": 65,
+      "fatal_count": 45,
+      "hospitalized_count": 14,
+      "fatal_or_hospitalized_count": 59,
+      "nonfatal_other_count": 6,
+      "fatality_share_in_incidents": 0.6923,
+      "fatal_or_hosp_share_in_incidents": 0.9077
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "other",
+      "total_incidents": 63,
+      "fatal_count": 42,
+      "hospitalized_count": 17,
+      "fatal_or_hospitalized_count": 59,
+      "nonfatal_other_count": 4,
+      "fatality_share_in_incidents": 0.6667,
+      "fatal_or_hosp_share_in_incidents": 0.9365
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "caught_in_or_between",
+      "total_incidents": 66,
+      "fatal_count": 34,
+      "hospitalized_count": 17,
+      "fatal_or_hospitalized_count": 51,
+      "nonfatal_other_count": 15,
+      "fatality_share_in_incidents": 0.5152,
+      "fatal_or_hosp_share_in_incidents": 0.7727
+    },
+    {
+      "activity_category": "other",
+      "cause": "electrocution",
+      "total_incidents": 56,
+      "fatal_count": 43,
+      "hospitalized_count": 7,
+      "fatal_or_hospitalized_count": 50,
+      "nonfatal_other_count": 6,
+      "fatality_share_in_incidents": 0.7679,
+      "fatal_or_hosp_share_in_incidents": 0.8929
+    },
+    {
+      "activity_category": "lifting_and_crane_ops",
+      "cause": "other",
+      "total_incidents": 51,
+      "fatal_count": 35,
+      "hospitalized_count": 14,
+      "fatal_or_hospitalized_count": 49,
+      "nonfatal_other_count": 2,
+      "fatality_share_in_incidents": 0.6863,
+      "fatal_or_hosp_share_in_incidents": 0.9608
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "fall_from_height",
+      "total_incidents": 45,
+      "fatal_count": 34,
+      "hospitalized_count": 8,
+      "fatal_or_hospitalized_count": 42,
+      "nonfatal_other_count": 3,
+      "fatality_share_in_incidents": 0.7556,
+      "fatal_or_hosp_share_in_incidents": 0.9333
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "caught_in_or_between",
+      "total_incidents": 23,
+      "fatal_count": 16,
+      "hospitalized_count": 6,
+      "fatal_or_hospitalized_count": 22,
+      "nonfatal_other_count": 1,
+      "fatality_share_in_incidents": 0.6957,
+      "fatal_or_hosp_share_in_incidents": 0.9565
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "electrocution",
+      "total_incidents": 21,
+      "fatal_count": 18,
+      "hospitalized_count": 3,
+      "fatal_or_hospitalized_count": 21,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.8571,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "caught_in_or_between",
+      "total_incidents": 18,
+      "fatal_count": 10,
+      "hospitalized_count": 6,
+      "fatal_or_hospitalized_count": 16,
+      "nonfatal_other_count": 2,
+      "fatality_share_in_incidents": 0.5556,
+      "fatal_or_hosp_share_in_incidents": 0.8889
+    },
+    {
+      "activity_category": "material_handling_and_hauling",
+      "cause": "electrocution",
+      "total_incidents": 14,
+      "fatal_count": 12,
+      "hospitalized_count": 1,
+      "fatal_or_hospitalized_count": 13,
+      "nonfatal_other_count": 1,
+      "fatality_share_in_incidents": 0.8571,
+      "fatal_or_hosp_share_in_incidents": 0.9286
+    },
+    {
+      "activity_category": "working_at_height",
+      "cause": "struck_by",
+      "total_incidents": 11,
+      "fatal_count": 9,
+      "hospitalized_count": 2,
+      "fatal_or_hospitalized_count": 11,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.8182,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "lifting_and_crane_ops",
+      "cause": "electrocution",
+      "total_incidents": 10,
+      "fatal_count": 8,
+      "hospitalized_count": 2,
+      "fatal_or_hospitalized_count": 10,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.8,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "caught_in_or_between",
+      "total_incidents": 15,
+      "fatal_count": 7,
+      "hospitalized_count": 3,
+      "fatal_or_hospitalized_count": 10,
+      "nonfatal_other_count": 5,
+      "fatality_share_in_incidents": 0.4667,
+      "fatal_or_hosp_share_in_incidents": 0.6667
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "caught_in_or_between",
+      "total_incidents": 17,
+      "fatal_count": 5,
+      "hospitalized_count": 5,
+      "fatal_or_hospitalized_count": 10,
+      "nonfatal_other_count": 7,
+      "fatality_share_in_incidents": 0.2941,
+      "fatal_or_hosp_share_in_incidents": 0.5882
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "struck_by",
+      "total_incidents": 8,
+      "fatal_count": 6,
+      "hospitalized_count": 2,
+      "fatal_or_hospitalized_count": 8,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.75,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "lifting_and_crane_ops",
+      "cause": "struck_by",
+      "total_incidents": 8,
+      "fatal_count": 6,
+      "hospitalized_count": 1,
+      "fatal_or_hospitalized_count": 7,
+      "nonfatal_other_count": 1,
+      "fatality_share_in_incidents": 0.75,
+      "fatal_or_hosp_share_in_incidents": 0.875
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "struck_by",
+      "total_incidents": 7,
+      "fatal_count": 5,
+      "hospitalized_count": 2,
+      "fatal_or_hospitalized_count": 7,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.7143,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "demolition_and_site_prep",
+      "cause": "fall_from_height",
+      "total_incidents": 7,
+      "fatal_count": 4,
+      "hospitalized_count": 3,
+      "fatal_or_hospitalized_count": 7,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.5714,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "excavation_and_trenching",
+      "cause": "electrocution",
+      "total_incidents": 7,
+      "fatal_count": 4,
+      "hospitalized_count": 3,
+      "fatal_or_hospitalized_count": 7,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.5714,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "lifting_and_crane_ops",
+      "cause": "caught_in_or_between",
+      "total_incidents": 9,
+      "fatal_count": 3,
+      "hospitalized_count": 4,
+      "fatal_or_hospitalized_count": 7,
+      "nonfatal_other_count": 2,
+      "fatality_share_in_incidents": 0.3333,
+      "fatal_or_hosp_share_in_incidents": 0.7778
+    },
+    {
+      "activity_category": "formwork_and_concrete",
+      "cause": "electrocution",
+      "total_incidents": 5,
+      "fatal_count": 4,
+      "hospitalized_count": 1,
+      "fatal_or_hospitalized_count": 5,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.8,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "demolition_and_site_prep",
+      "cause": "other",
+      "total_incidents": 5,
+      "fatal_count": 3,
+      "hospitalized_count": 2,
+      "fatal_or_hospitalized_count": 5,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 0.6,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    },
+    {
+      "activity_category": "electrical_and_utilities",
+      "cause": "struck_by",
+      "total_incidents": 2,
+      "fatal_count": 2,
+      "hospitalized_count": 0,
+      "fatal_or_hospitalized_count": 2,
+      "nonfatal_other_count": 0,
+      "fatality_share_in_incidents": 1.0,
+      "fatal_or_hosp_share_in_incidents": 1.0
+    }
+  ],
+  "what_this_data_can_and_cannot_say": {
+    "summary": "Incident-only OSHA logs measure the share of reported severe events, NOT true per-hour activity risk, because exposure denominators (worker-hours or headcount per activity) and minor/near-miss events are unobserved.",
+    "cannot_measure": [
+      "True incidence rate (injuries per 100,000 worker-hours) for any activity or trade, because train_pool.csv has no exposure denominators (hours worked, crew size, or task frequency).",
+      "Comparative baseline safety between common tasks and rare tasks: high counts in common activities may reflect greater exposure hours rather than higher per-hour hazard.",
+      "Near-miss and minor first-aid rates: OSHA abstracts are heavily skewed toward reportable fatalities and in-patient hospitalizations, creating severe-outcome selection and reporting bias."
+    ],
+    "can_measure": [
+      "Which (activity_category, cause) combinations dominate reported severe OSHA incidents in train_pool.csv (e.g., working_at_height + fall_from_height).",
+      "Conditional severity mix within reported incidents (Fatal vs Nonfatal Hospitalized vs Nonfatal Other).",
+      "Co-occurring equipment, body parts, and missing controls to inform targeted pre-task briefings."
+    ]
+  }
+}

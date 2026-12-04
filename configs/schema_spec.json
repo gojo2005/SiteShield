@@ -1,0 +1,182 @@
+{
+  "cause_categories": [
+    "fall_from_height",
+    "struck_by",
+    "caught_in_or_between",
+    "electrocution",
+    "other"
+  ],
+  "activity_categories": [
+    "working_at_height",
+    "lifting_and_crane_ops",
+    "excavation_and_trenching",
+    "formwork_and_concrete",
+    "electrical_and_utilities",
+    "demolition_and_site_prep",
+    "material_handling_and_hauling",
+    "other"
+  ],
+  "equipment_categories": [
+    "scaffold_ladder_elevated",
+    "crane_hoist_rigging",
+    "excavator_heavy_machinery",
+    "power_tool_saw_drill",
+    "electrical_wiring_panel",
+    "vehicle_forklift_truck",
+    "none_or_unspecified",
+    "other"
+  ],
+  "missing_control_categories": [
+    "fall_protection_guardrail_harness",
+    "lockout_tagout_deenergization",
+    "trench_shoring_sloping_protective",
+    "machine_guarding_safe_distance",
+    "rigging_load_inspection_exclusion",
+    "ppe_training_site_procedure",
+    "unspecified_in_text",
+    "other"
+  ],
+  "json_schema": {
+    "$defs": {
+      "ActivityCategory": {
+        "description": "High-level construction/site activity buckets for stable evaluation.",
+        "enum": [
+          "working_at_height",
+          "lifting_and_crane_ops",
+          "excavation_and_trenching",
+          "formwork_and_concrete",
+          "electrical_and_utilities",
+          "demolition_and_site_prep",
+          "material_handling_and_hauling",
+          "other"
+        ],
+        "title": "ActivityCategory",
+        "type": "string"
+      },
+      "CauseCategory": {
+        "description": "Primary hazard cause aligned with OSHA Focus Four plus 'other'.",
+        "enum": [
+          "fall_from_height",
+          "struck_by",
+          "caught_in_or_between",
+          "electrocution",
+          "other"
+        ],
+        "title": "CauseCategory",
+        "type": "string"
+      },
+      "EquipmentCategory": {
+        "description": "Broad equipment/asset groups involved in the incident.",
+        "enum": [
+          "scaffold_ladder_elevated",
+          "crane_hoist_rigging",
+          "excavator_heavy_machinery",
+          "power_tool_saw_drill",
+          "electrical_wiring_panel",
+          "vehicle_forklift_truck",
+          "none_or_unspecified",
+          "other"
+        ],
+        "title": "EquipmentCategory",
+        "type": "string"
+      },
+      "MissingControlCategory": {
+        "description": "Preventive safeguard/control that was absent, bypassed, or inadequate.",
+        "enum": [
+          "fall_protection_guardrail_harness",
+          "lockout_tagout_deenergization",
+          "trench_shoring_sloping_protective",
+          "machine_guarding_safe_distance",
+          "rigging_load_inspection_exclusion",
+          "ppe_training_site_procedure",
+          "unspecified_in_text",
+          "other"
+        ],
+        "title": "MissingControlCategory",
+        "type": "string"
+      }
+    },
+    "description": "Structured fields extracted from a single accident narrative.",
+    "properties": {
+      "record_id": {
+        "description": "Unique record identifier.",
+        "minLength": 1,
+        "title": "Record Id",
+        "type": "string"
+      },
+      "cause": {
+        "$ref": "#/$defs/CauseCategory",
+        "description": "Primary hazard cause (Focus Four + other)."
+      },
+      "secondary_causes": {
+        "description": "Optional additional causes if multiple distinct hazards occurred.",
+        "items": {
+          "$ref": "#/$defs/CauseCategory"
+        },
+        "title": "Secondary Causes",
+        "type": "array"
+      },
+      "activity_category": {
+        "$ref": "#/$defs/ActivityCategory",
+        "description": "Normalized site activity group."
+      },
+      "activity_detail": {
+        "description": "Concise phrase describing what the worker was doing.",
+        "maxLength": 240,
+        "minLength": 1,
+        "title": "Activity Detail",
+        "type": "string"
+      },
+      "equipment_category": {
+        "$ref": "#/$defs/EquipmentCategory",
+        "description": "Broad equipment group."
+      },
+      "equipment_detail": {
+        "default": "none_or_unspecified",
+        "description": "Specific equipment/tool/structure mentioned in the narrative.",
+        "maxLength": 240,
+        "title": "Equipment Detail",
+        "type": "string"
+      },
+      "missing_control_category": {
+        "$ref": "#/$defs/MissingControlCategory",
+        "description": "Primary missing/failed preventive control."
+      },
+      "missing_control_detail": {
+        "default": "unspecified_in_text",
+        "description": "Preventive control stated or directly implied by the narrative.",
+        "maxLength": 300,
+        "title": "Missing Control Detail",
+        "type": "string"
+      },
+      "evidence_quote": {
+        "default": "",
+        "description": "Short verbatim snippet from the narrative supporting the extraction.",
+        "maxLength": 400,
+        "title": "Evidence Quote",
+        "type": "string"
+      },
+      "confidence": {
+        "default": "medium",
+        "description": "Annotator or extractor confidence given narrative clarity.",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      }
+    },
+    "required": [
+      "record_id",
+      "cause",
+      "activity_category",
+      "activity_detail",
+      "equipment_category",
+      "missing_control_category"
+    ],
+    "title": "AccidentExtraction",
+    "type": "object"
+  }
+}

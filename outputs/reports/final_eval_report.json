@@ -1,0 +1,313 @@
+{
+  "generated_at_utc": "2026-12-04T14:20:56.127696+00:00",
+  "labels_csv": "data\\labels\\test_150_labels_a.csv",
+  "test_rows_total": 150,
+  "anti_leakage_note": "Evaluated strictly against blind test narratives in test_150_labels_a.csv; .test_coded_vault.csv was never accessed. Note: cause (n=26) and activity_category (n=27) reflect manual annotations, while equipment_category and missing_control_category (n=150) include prefilled schema defaults on unannotated rows.",
+  "rule_fallback_eval": {
+    "status": "evaluated",
+    "mode": "rule_fallback",
+    "model": "deterministic_rules",
+    "rows_evaluated": 150,
+    "llm_success_count": 0,
+    "rule_fallback_count": 150,
+    "llm_fallback_rate": 1.0,
+    "error_reasons": {},
+    "fields": {
+      "cause": {
+        "status": "evaluated",
+        "labelled_rows": 26,
+        "accuracy": 0.1538,
+        "macro_f1": 0.0964,
+        "weighted_f1": 0.0787,
+        "llm_success_count": 0,
+        "rule_fallback_count": 26,
+        "llm_fallback_rate": 1.0
+      },
+      "activity_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "llm_success_count": 0,
+        "rule_fallback_count": 27,
+        "llm_fallback_rate": 1.0
+      },
+      "equipment_category": {
+        "status": "evaluated",
+        "labelled_rows": 150,
+        "accuracy": 0.44,
+        "macro_f1": 0.1392,
+        "weighted_f1": 0.5314,
+        "llm_success_count": 0,
+        "rule_fallback_count": 150,
+        "llm_fallback_rate": 1.0
+      },
+      "missing_control_category": {
+        "status": "evaluated",
+        "labelled_rows": 150,
+        "accuracy": 0.7733,
+        "macro_f1": 0.126,
+        "weighted_f1": 0.741,
+        "llm_success_count": 0,
+        "rule_fallback_count": 150,
+        "llm_fallback_rate": 1.0
+      }
+    },
+    "manually_annotated_subset_fields": {
+      "cause": {
+        "status": "evaluated",
+        "labelled_rows": 26,
+        "accuracy": 0.1538,
+        "macro_f1": 0.0964,
+        "weighted_f1": 0.0787,
+        "llm_success_count": 0,
+        "rule_fallback_count": 26,
+        "llm_fallback_rate": 1.0
+      },
+      "activity_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "llm_success_count": 0,
+        "rule_fallback_count": 27,
+        "llm_fallback_rate": 1.0
+      },
+      "equipment_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.1481,
+        "macro_f1": 0.1151,
+        "weighted_f1": 0.1626,
+        "llm_success_count": 0,
+        "rule_fallback_count": 27,
+        "llm_fallback_rate": 1.0
+      },
+      "missing_control_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.1111,
+        "macro_f1": 0.0317,
+        "weighted_f1": 0.0247,
+        "llm_success_count": 0,
+        "rule_fallback_count": 27,
+        "llm_fallback_rate": 1.0
+      }
+    }
+  },
+  "llm_eval": {
+    "status": "evaluated",
+    "mode": "llm",
+    "model": "openai/gpt-oss-20b",
+    "rows_evaluated": 150,
+    "llm_success_count": 150,
+    "rule_fallback_count": 0,
+    "llm_fallback_rate": 0.0,
+    "error_reasons": {},
+    "fields": {
+      "cause": {
+        "status": "evaluated",
+        "labelled_rows": 26,
+        "accuracy": 0.1538,
+        "macro_f1": 0.1423,
+        "weighted_f1": 0.1176,
+        "llm_success_count": 26,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      },
+      "activity_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.037,
+        "macro_f1": 0.0357,
+        "weighted_f1": 0.0635,
+        "llm_success_count": 27,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      },
+      "equipment_category": {
+        "status": "evaluated",
+        "labelled_rows": 150,
+        "accuracy": 0.3,
+        "macro_f1": 0.0898,
+        "weighted_f1": 0.412,
+        "llm_success_count": 150,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      },
+      "missing_control_category": {
+        "status": "evaluated",
+        "labelled_rows": 150,
+        "accuracy": 0.58,
+        "macro_f1": 0.1359,
+        "weighted_f1": 0.6403,
+        "llm_success_count": 150,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      }
+    },
+    "manually_annotated_subset_fields": {
+      "cause": {
+        "status": "evaluated",
+        "labelled_rows": 26,
+        "accuracy": 0.1538,
+        "macro_f1": 0.1423,
+        "weighted_f1": 0.1176,
+        "llm_success_count": 26,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      },
+      "activity_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.037,
+        "macro_f1": 0.0357,
+        "weighted_f1": 0.0635,
+        "llm_success_count": 27,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      },
+      "equipment_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.0741,
+        "macro_f1": 0.05,
+        "weighted_f1": 0.0889,
+        "llm_success_count": 27,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      },
+      "missing_control_category": {
+        "status": "evaluated",
+        "labelled_rows": 27,
+        "accuracy": 0.1111,
+        "macro_f1": 0.0617,
+        "weighted_f1": 0.085,
+        "llm_success_count": 27,
+        "rule_fallback_count": 0,
+        "llm_fallback_rate": 0.0
+      }
+    }
+  },
+  "baselines_source": "outputs\\reports\\baselines_report.json",
+  "baseline_comparison": {
+    "cause": {
+      "labelled_rows": 26,
+      "logreg": {
+        "accuracy": 0.1923,
+        "macro_f1": 0.1162,
+        "weighted_f1": 0.0963
+      },
+      "svc": {
+        "accuracy": 0.1923,
+        "macro_f1": 0.1162,
+        "weighted_f1": 0.0963
+      },
+      "rule_fallback": {
+        "accuracy": 0.1538,
+        "macro_f1": 0.0964,
+        "weighted_f1": 0.0787,
+        "llm_fallback_rate": 1.0
+      },
+      "llm": {
+        "accuracy": 0.1538,
+        "macro_f1": 0.1423,
+        "weighted_f1": 0.1176,
+        "llm_fallback_rate": 0.0
+      },
+      "best_extractor_vs_best_baseline_delta": {
+        "accuracy_delta": -0.0385,
+        "macro_f1_delta": 0.0261
+      }
+    },
+    "activity_category": {
+      "labelled_rows": 27,
+      "logreg": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "svc": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0
+      },
+      "rule_fallback": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "llm_fallback_rate": 1.0
+      },
+      "llm": {
+        "accuracy": 0.037,
+        "macro_f1": 0.0357,
+        "weighted_f1": 0.0635,
+        "llm_fallback_rate": 0.0
+      },
+      "best_extractor_vs_best_baseline_delta": {
+        "accuracy_delta": 0.037,
+        "macro_f1_delta": 0.0357
+      }
+    },
+    "equipment_category": {
+      "labelled_rows": 150,
+      "logreg": {
+        "accuracy": 0.58,
+        "macro_f1": 0.1254,
+        "weighted_f1": 0.6258
+      },
+      "svc": {
+        "accuracy": 0.5067,
+        "macro_f1": 0.1157,
+        "weighted_f1": 0.5758
+      },
+      "rule_fallback": {
+        "accuracy": 0.44,
+        "macro_f1": 0.1392,
+        "weighted_f1": 0.5314,
+        "llm_fallback_rate": 1.0
+      },
+      "llm": {
+        "accuracy": 0.3,
+        "macro_f1": 0.0898,
+        "weighted_f1": 0.412,
+        "llm_fallback_rate": 0.0
+      },
+      "best_extractor_vs_best_baseline_delta": {
+        "accuracy_delta": -0.28,
+        "macro_f1_delta": -0.0356
+      }
+    },
+    "missing_control_category": {
+      "labelled_rows": 150,
+      "logreg": {
+        "accuracy": 0.84,
+        "macro_f1": 0.1304,
+        "weighted_f1": 0.767
+      },
+      "svc": {
+        "accuracy": 0.82,
+        "macro_f1": 0.1292,
+        "weighted_f1": 0.7597
+      },
+      "rule_fallback": {
+        "accuracy": 0.7733,
+        "macro_f1": 0.126,
+        "weighted_f1": 0.741,
+        "llm_fallback_rate": 1.0
+      },
+      "llm": {
+        "accuracy": 0.58,
+        "macro_f1": 0.1359,
+        "weighted_f1": 0.6403,
+        "llm_fallback_rate": 0.0
+      },
+      "best_extractor_vs_best_baseline_delta": {
+        "accuracy_delta": -0.26,
+        "macro_f1_delta": 0.0055
+      }
+    }
+  }
+}

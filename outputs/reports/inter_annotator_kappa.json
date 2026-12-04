@@ -1,0 +1,17 @@
+{
+  "overlapping_records": 50,
+  "per_field_kappa": {
+    "cause": null,
+    "activity_category": null,
+    "equipment_category": {
+      "labelled_pairs": 50,
+      "raw_agreement": 1.0,
+      "cohens_kappa": NaN
+    },
+    "missing_control_category": {
+      "labelled_pairs": 50,
+      "raw_agreement": 1.0,
+      "cohens_kappa": NaN
+    }
+  }
+}

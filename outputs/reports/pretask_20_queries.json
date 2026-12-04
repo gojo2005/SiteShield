@@ -1,0 +1,1930 @@
+{
+  "corpus_source": "data/splits/train_pool.csv",
+  "retrieval_method": "hybrid_bm25_tfidf_rrf",
+  "total_queries": 20,
+  "top_k": 3,
+  "total_returned_citations": 60,
+  "verified_train_pool_citations": 60,
+  "citation_grounding_rate": 1.0,
+  "top1_expected_cause_hit_rate": 0.35,
+  "top3_expected_cause_hit_rate": 0.6,
+  "extracted_cause_match_rate": 0.15,
+  "extracted_activity_match_rate": 0.8,
+  "queries": [
+    {
+      "query_id": "Q01",
+      "query": "Shuttering for a bridge pier at 8 m height with a crane working nearby",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "working_at_height",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "lifting_and_crane_ops",
+        "equipment_category": "crane_hoist_rigging",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "fall_from_height",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "crane_hoist_rigging",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "fall_protection_guardrail_harness",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Inspect slings, shackles, and rigging hardware; confirm crane load chart capacity and ground outriggers.",
+        "Inspect full-body harnesses, lanyards, anchor points, and guardrail mid/top rails prior to task start."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-003369",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 15.3614,
+          "tfidf_score": 0.1891,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "On June 8, 2016, an employee was working in a pond constructing a pier. While using a Jon boat equipped with an irrigation pump to sink pier pilings, the employer provided an additional \"lifesaving skiff\" which drifted out into the pond. The employee swam out ..."
+        },
+        {
+          "record_id": "OSHA-002456",
+          "similarity": 0.9607,
+          "rrf_score": 0.031498,
+          "bm25_score": 12.491,
+          "tfidf_score": 0.1289,
+          "cause": "other",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 6:30 a.m. on November 29, 2016, an employee was repairing a gantry crane. The employee was getting down from a catwalk and while climbing over the railing, he was crushed and killed by the crane bridge. "
+        },
+        {
+          "record_id": "OSHA-002827",
+          "similarity": 0.9472,
+          "rrf_score": 0.031054,
+          "bm25_score": 14.7999,
+          "tfidf_score": 0.1157,
+          "cause": "fall_from_height",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "fall_protection_guardrail_harness",
+          "narrative_excerpt": "At 4:20 p.m. on September 16, 2016, an employee was conducting repairs of the West Whiting overhead crane. The employee was working from a bridge/catwalk mounted on the crane and was using a personal fall arrest system (harness and lanyard) and a lifeline.  Th..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": false,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q02",
+      "query": "Installing metal roof decking from an extension ladder without fall protection tie-off",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "working_at_height",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "fall_from_height",
+        "activity_category": "working_at_height",
+        "equipment_category": "scaffold_ladder_elevated",
+        "missing_control_category": "fall_protection_guardrail_harness"
+      },
+      "dominant_causes": [
+        {
+          "category": "fall_from_height",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "fall_protection_guardrail_harness",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Inspect full-body harnesses, lanyards, anchor points, and guardrail mid/top rails prior to task start."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-004218",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 36.2151,
+          "tfidf_score": 0.2809,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "fall_protection_guardrail_harness",
+          "narrative_excerpt": "At 1:45 p.m. on November 14, 2015, Employee #1 and Coworker #1, employed by a metal decking company, were installing metal decking to the roof of a commercial building.  Employee #1 was assisting Coworker #1 to move and place a new sheet of decking.  According..."
+        },
+        {
+          "record_id": "OSHA-000559",
+          "similarity": 0.9612,
+          "rrf_score": 0.031514,
+          "bm25_score": 20.4841,
+          "tfidf_score": 0.2245,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "fall_protection_guardrail_harness",
+          "narrative_excerpt": "At 3:00 p.m. on April 3, 2017, an employee was working from an order picker disassembling metal racking at a height of approximately six feet and approximately seven feet from the fall protection tie-off point. A beam fell and struck the employee causing the e..."
+        },
+        {
+          "record_id": "OSHA-003150",
+          "similarity": 0.9541,
+          "rrf_score": 0.031281,
+          "bm25_score": 22.4264,
+          "tfidf_score": 0.1786,
+          "cause": "fall_from_height",
+          "activity_category": "working_at_height",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "fall_protection_guardrail_harness",
+          "narrative_excerpt": "On July 21, 2016, Employee #1 was walking on the roof of a three story apartment building under construction without fall protection. He stepped on a piece of metal edging that was not secured and he slid off the roof to the ground below, and was killed. "
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": true,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q03",
+      "query": "Trenching 9 feet deep in clay soil for storm sewer pipe without shoring or trench box",
+      "expected_cause": "caught_in_or_between",
+      "expected_activity": "excavation_and_trenching",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "excavation_and_trenching",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "trench_shoring_sloping_protective"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "trench_shoring_sloping_protective",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "unspecified_in_text",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Inspect trench boxes, shoring, or sloping (>=5 ft depth) and verify competent-person sign-off."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-001467",
+          "similarity": 0.9841,
+          "rrf_score": 0.032266,
+          "bm25_score": 26.7478,
+          "tfidf_score": 0.2357,
+          "cause": "other",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "trench_shoring_sloping_protective",
+          "narrative_excerpt": "At 1:00 p.m. on February 13, 2017, an employee was working in a trench that measured 20 feet wide by 10 feet deep. The employee, who was a bricklayer, was connecting pipes and working with troll and mortar. The trench had a protective steel trench box in place..."
+        },
+        {
+          "record_id": "OSHA-003942",
+          "similarity": 0.9839,
+          "rrf_score": 0.032258,
+          "bm25_score": 27.352,
+          "tfidf_score": 0.1987,
+          "cause": "other",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "trench_shoring_sloping_protective",
+          "narrative_excerpt": "At 11:45 a.m. on January 26, 2016, Employee #1 was in a trench to replace a sewer line at a residential home.The trench was 21 inches wide by 6 feet long and dug in sandy/loam soil between a sidewalk and the house foundation. There was one hydraulic shore on o..."
+        },
+        {
+          "record_id": "OSHA-004220",
+          "similarity": 0.9692,
+          "rrf_score": 0.031778,
+          "bm25_score": 28.5443,
+          "tfidf_score": 0.1809,
+          "cause": "other",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 4:15 p.m. on November 13, 2015, Employee #1, employed by a trenching company, was installing sewer pipelines.  He was working inside a 21-foot 6-inch trench when a trench wall collapsed.  Employee #1 was struck and buried under the falling soil.  Employee #..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q04",
+      "query": "Troubleshooting energized 480V electrical switchgear panel without lockout/tagout",
+      "expected_cause": "electrocution",
+      "expected_activity": "electrical_and_utilities",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "electrocution",
+        "activity_category": "electrical_and_utilities",
+        "equipment_category": "electrical_wiring_panel",
+        "missing_control_category": "lockout_tagout_deenergization"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "electrocution",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "electrical_wiring_panel",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "lockout_tagout_deenergization",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "unspecified_in_text",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Confirm de-energization, lockout/tagout, and zero-energy verification (test-before-touch).",
+        "Maintain minimum approach distances from overhead power lines and energized panels.",
+        "Use insulated tools, arc-flash PPE, and verified LOTO locks/tags on panels and circuits.",
+        "Apply personal locks/tags to all energy isolation devices and verify zero stored energy."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-002742",
+          "similarity": 0.9919,
+          "rrf_score": 0.032522,
+          "bm25_score": 19.0422,
+          "tfidf_score": 0.205,
+          "cause": "electrocution",
+          "activity_category": "electrical_and_utilities",
+          "equipment_category": "electrical_wiring_panel",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 8:21 a.m. on October 10, 2016, an employee was pulling a grounding wire through an exterior wall into the service entrance section of energized facility switchgear.  The employee contacted an energized bus bar in switchgear, and was killed. "
+        },
+        {
+          "record_id": "OSHA-004713",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 17.3281,
+          "tfidf_score": 0.1942,
+          "cause": "other",
+          "activity_category": "electrical_and_utilities",
+          "equipment_category": "electrical_wiring_panel",
+          "missing_control_category": "lockout_tagout_deenergization",
+          "narrative_excerpt": "At 1:30 p.m. on July 29, 2015, an employee was working inside an Eaton Dry Distribution Transformer, Serial # J14G00891, with a socket and ratchet.  The employee had removed the cover from the transformer and received an electrical shock on their hands.  The e..."
+        },
+        {
+          "record_id": "OSHA-003825",
+          "similarity": 0.9621,
+          "rrf_score": 0.031545,
+          "bm25_score": 21.413,
+          "tfidf_score": 0.1594,
+          "cause": "other",
+          "activity_category": "electrical_and_utilities",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "lockout_tagout_deenergization",
+          "narrative_excerpt": "At 1:00 p.m. on February 25, 2016, an employee was troubleshooting a hotel air conditioning and heating unit without a lockout/tag out system. The employee received an electrical shock from a 277/120 volt electrical system while repairing the unit in a hotel g..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": true,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q05",
+      "query": "Hoisting steel I-beams with a mobile crane near overhead power lines",
+      "expected_cause": "electrocution",
+      "expected_activity": "lifting_and_crane_ops",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "lifting_and_crane_ops",
+        "equipment_category": "crane_hoist_rigging",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "electrocution",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "crane_hoist_rigging",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Confirm de-energization, lockout/tagout, and zero-energy verification (test-before-touch).",
+        "Maintain minimum approach distances from overhead power lines and energized panels.",
+        "Inspect slings, shackles, and rigging hardware; confirm crane load chart capacity and ground outriggers."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-003004",
+          "similarity": 0.9841,
+          "rrf_score": 0.032266,
+          "bm25_score": 22.277,
+          "tfidf_score": 0.2461,
+          "cause": "electrocution",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 3:30 p.m. on August 15, 2016, an employee was standing behind a crane when its operator struck some overhead power lines with the boom.  The employee was electrocuted and killed. "
+        },
+        {
+          "record_id": "OSHA-002918",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 20.4392,
+          "tfidf_score": 0.2267,
+          "cause": "electrocution",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 10:00 a.m. on August 31, 2016, an employee unloading trusses from a delivery truck using a mobile crane. The employee was guiding a load of trusses picked by the crane from the delivery truck and the crane contacted an energized overhead power line. The emp..."
+        },
+        {
+          "record_id": "OSHA-002079",
+          "similarity": 0.9472,
+          "rrf_score": 0.031054,
+          "bm25_score": 22.4744,
+          "tfidf_score": 0.1795,
+          "cause": "electrocution",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 11:00 a.m. on January 14, 2017, Employees #1, #2 and #3 were unloading and staging structural metal beams with a boom truck crane. The truck mounted crane was unloading steel beams from an open top container when the boom truck cable touched a..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q06",
+      "query": "Erecting tubular frame scaffolding on the fourth floor perimeter without guardrails",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "working_at_height",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "working_at_height",
+        "equipment_category": "scaffold_ladder_elevated",
+        "missing_control_category": "machine_guarding_safe_distance"
+      },
+      "dominant_causes": [
+        {
+          "category": "fall_from_height",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "other",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "struck_by",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "scaffold_ladder_elevated",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "machine_guarding_safe_distance",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Inspect scaffold planking, guardrails, and base plates; verify ladder angle (4:1) and 3-point contact.",
+        "Confirm fixed/interlocked machine guards are secured and maintain safe standoff distances."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-003231",
+          "similarity": 0.9919,
+          "rrf_score": 0.032522,
+          "bm25_score": 16.973,
+          "tfidf_score": 0.1732,
+          "cause": "fall_from_height",
+          "activity_category": "working_at_height",
+          "equipment_category": "scaffold_ladder_elevated",
+          "missing_control_category": "machine_guarding_safe_distance",
+          "narrative_excerpt": "At 9:00 a.m. on July 7, 2016, a worker was climbing the end frame of a scaffold to reach its fourth level where he'd be working.  There was no access ladder provided to reach the scaffolding platforms, and the fourth-level platform was 26 feet high.  As the wo..."
+        },
+        {
+          "record_id": "OSHA-001978",
+          "similarity": 0.9621,
+          "rrf_score": 0.031545,
+          "bm25_score": 10.9643,
+          "tfidf_score": 0.2678,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "On January 18, 2017, an employee/owner jumped from the fourth floor to escape a fire and he was killed.\t\t\t "
+        },
+        {
+          "record_id": "OSHA-003728",
+          "similarity": 0.9137,
+          "rrf_score": 0.029958,
+          "bm25_score": 11.8233,
+          "tfidf_score": 0.0932,
+          "cause": "struck_by",
+          "activity_category": "working_at_height",
+          "equipment_category": "scaffold_ladder_elevated",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "On March 19, 2016, an employee was erecting the second tower of a scaffold when he was struck by a frame leg of that scaffold. The employee was knocked off to the ground. He suffered a broken  neck and fractured vertebrae and was killed.\t "
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q07",
+      "query": "Cutting concrete block wall with a handheld cut-off saw without blade guard or face shield",
+      "expected_cause": "struck_by",
+      "expected_activity": "formwork_and_concrete",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "formwork_and_concrete",
+        "equipment_category": "power_tool_saw_drill",
+        "missing_control_category": "machine_guarding_safe_distance"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "caught_in_or_between",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "power_tool_saw_drill",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "machine_guarding_safe_distance",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "unspecified_in_text",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Verify lockout/tagout (LOTO) and machine guarding before servicing or clearing jams.",
+        "Never place body parts between moving equipment, suspended loads, or pinch points.",
+        "Verify blade/point-of-operation guards are intact and use appropriate PPE (eye, face, hearing).",
+        "Confirm fixed/interlocked machine guards are secured and maintain safe standoff distances."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-001849",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 26.078,
+          "tfidf_score": 0.214,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "machine_guarding_safe_distance",
+          "narrative_excerpt": "At 10:30 a.m. on January 25, 2017, Employee #1 was using a table saw without a guard. The employee cut off his fingers with the saw. "
+        },
+        {
+          "record_id": "OSHA-001137",
+          "similarity": 0.9761,
+          "rrf_score": 0.032002,
+          "bm25_score": 24.7828,
+          "tfidf_score": 0.1755,
+          "cause": "caught_in_or_between",
+          "activity_category": "other",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At about 2:30 p.m. on March 2, 2017, an employee was cutting a steel pipe with a Stihl Gas-Powered Cut-off saw. The steel pipe the employee was cutting was not cribbed and the pipe pinched the saw blade, causing the saw to kick back, striking the employee in t..."
+        },
+        {
+          "record_id": "OSHA-001020",
+          "similarity": 0.9534,
+          "rrf_score": 0.031258,
+          "bm25_score": 24.2564,
+          "tfidf_score": 0.1616,
+          "cause": "other",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "machine_guarding_safe_distance",
+          "narrative_excerpt": "At approximately 11:25 a.m. on March 7, 2017, an employee was running a masonry/concrete saw to cut sewer pipe. The saw kicked back while cutting into pipe and hit the employee in the face. The employee had two hands on saw but was relaxed and not prepared for..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q08",
+      "query": "Unloading pallets of drywall from a flatbed truck using a rough-terrain forklift",
+      "expected_cause": "struck_by",
+      "expected_activity": "material_handling_and_hauling",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "material_handling_and_hauling",
+        "equipment_category": "vehicle_forklift_truck",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "caught_in_or_between",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "fall_from_height",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "other",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "vehicle_forklift_truck",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "power_tool_saw_drill",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Verify lockout/tagout (LOTO) and machine guarding before servicing or clearing jams.",
+        "Never place body parts between moving equipment, suspended loads, or pinch points.",
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Enforce pedestrian/vehicle separation, wheel chocks, seatbelts, and speed limits.",
+        "Verify blade/point-of-operation guards are intact and use appropriate PPE (eye, face, hearing)."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-001280",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 20.8417,
+          "tfidf_score": 0.2152,
+          "cause": "caught_in_or_between",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 8:30 a.m. on February 22, 2017, Employee #1 and a coworker were moving a grate with a grate hook attached through the assistance of a rough terrain forklift operator. As the employee slid the D handle of the grate hook onto the fork, his left thumb got caug..."
+        },
+        {
+          "record_id": "OSHA-003697",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 20.0767,
+          "tfidf_score": 0.1794,
+          "cause": "fall_from_height",
+          "activity_category": "working_at_height",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 12:30 p.m. on March 24, 2016, an employee was unloading 5 gallon paint buckets from a basket that was boomed up to the fifth level balcony via a JCB rough terrain forklift.  The employee fell 50 feet and struck his head on the ground when the elevated work ..."
+        },
+        {
+          "record_id": "OSHA-002154",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 18.3471,
+          "tfidf_score": 0.1802,
+          "cause": "other",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 2:15 p.m. on January 11, 2017, an employee was walking into the yard and stopped to look at his phone with his back to a rough terrain forklift that was backing into a parking place.  The operator of the rough terrain forklift had the boom up ..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q09",
+      "query": "Demolishing an interior masonry partition wall with sledgehammers and skid-steer loader",
+      "expected_cause": "caught_in_or_between",
+      "expected_activity": "demolition_and_site_prep",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "demolition_and_site_prep",
+        "equipment_category": "excavator_heavy_machinery",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "excavator_heavy_machinery",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Confirm spotter assignments, backup alarms, and swing-radius clearance around heavy machinery."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-003080",
+          "similarity": 0.9841,
+          "rrf_score": 0.032266,
+          "bm25_score": 22.1841,
+          "tfidf_score": 0.4063,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "excavator_heavy_machinery",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "skid-steer loader were unexpectedly actuated and lowered. This employee was "
+        },
+        {
+          "record_id": "OSHA-002457",
+          "similarity": 0.9766,
+          "rrf_score": 0.032018,
+          "bm25_score": 24.4776,
+          "tfidf_score": 0.2856,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "excavator_heavy_machinery",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "On November 29, 2016, an employee was pushing dirt with a skid steer loader on a temporary driving surface that was being built along the southeast bank of a creek, in preparation for the repairs of a 12-inch main sewage drain that was damaged during Hurricane..."
+        },
+        {
+          "record_id": "OSHA-003327",
+          "similarity": 0.9761,
+          "rrf_score": 0.032002,
+          "bm25_score": 22.522,
+          "tfidf_score": 0.2948,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "excavator_heavy_machinery",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At about 12:08 a.m. on June 15, 2016, an employee was either exiting or entering the cabin while the skid steer was also either exiting or entering. The lift arms of the skid steer loader came down, pinning the employee.  The employee was immobilized for sever..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q10",
+      "query": "Applying adhesive near an uncovered plastic skylight on a commercial warehouse roof",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "working_at_height",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "working_at_height",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "fall_from_height",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-004041",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 24.0862,
+          "tfidf_score": 0.297,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 1:45 p.m. on January 4, 2016, an employee was applying rubber seam compound to the ridge of the roof.  The employee was walking across the roof when he stepped on a plastic skylight. The plastic skylight broke and the employee fell through the skylight, 16 ..."
+        },
+        {
+          "record_id": "OSHA-001550",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 15.188,
+          "tfidf_score": 0.2136,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "On February 8, 2017, an employee was removing a section of corrugated fiberglass roofing material and fell backwards through an uncovered skylight. The employee continued to fall approximately 27 feet to the concrete floor and was killed. "
+        },
+        {
+          "record_id": "OSHA-002397",
+          "similarity": 0.9683,
+          "rrf_score": 0.031746,
+          "bm25_score": 15.3367,
+          "tfidf_score": 0.2056,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 8:00 a.m. on December 10, 2016, an employee was cleaning vegetation debris from a roof when he stepped on a plastic skylight and fell 20 feet below to a concrete floor. The employee was killed. "
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q11",
+      "query": "Clearing trees and brush along a drainage ditch using an excavator on sloped ground",
+      "expected_cause": "struck_by",
+      "expected_activity": "excavation_and_trenching",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "excavation_and_trenching",
+        "equipment_category": "excavator_heavy_machinery",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "excavator_heavy_machinery",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "scaffold_ladder_elevated",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Confirm spotter assignments, backup alarms, and swing-radius clearance around heavy machinery."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-000901",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 18.4103,
+          "tfidf_score": 0.156,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 10:45 a.m. on March 13, 2017, an employee was operating a New Holland tractor with a grass cutting attachment cutting the grass next to the walnut trees.  The employee was driving the tractor on a dirt road next to a drainage ditch when the tractor went ove..."
+        },
+        {
+          "record_id": "OSHA-003451",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 16.9846,
+          "tfidf_score": 0.1376,
+          "cause": "other",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "excavator_heavy_machinery",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 12:44 p.m. on May 18, 2016, a crew of two employees of a land clearing contractor were removing large pine trees and brush from a recently purchased lot, measuring less than one acre. Employee #1 was responsible for using a chainsaw and trimming the branche..."
+        },
+        {
+          "record_id": "OSHA-000062",
+          "similarity": 0.9318,
+          "rrf_score": 0.03055,
+          "bm25_score": 14.2599,
+          "tfidf_score": 0.1227,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "scaffold_ladder_elevated",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 10:25 a.m. on May 17, 2017, an employee was driving a scissor lift through a 8 foot tall door opening and had to cross over a plywood board that covered a 20 inch wide by 6 inch deep drainage ditch. As the employee was crossing the plywood, it snapped and t..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q12",
+      "query": "Pouring concrete bridge deck formwork from a boom pump truck next to rebar mat",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "formwork_and_concrete",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "formwork_and_concrete",
+        "equipment_category": "vehicle_forklift_truck",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "fall_from_height",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "caught_in_or_between",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "vehicle_forklift_truck",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "rigging_load_inspection_exclusion",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Enforce pedestrian/vehicle separation, wheel chocks, seatbelts, and speed limits.",
+        "Perform pre-lift rigging inspection and clear all personnel from under suspended loads."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-004588",
+          "similarity": 0.9919,
+          "rrf_score": 0.032522,
+          "bm25_score": 25.6397,
+          "tfidf_score": 0.2036,
+          "cause": "other",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "rigging_load_inspection_exclusion",
+          "narrative_excerpt": "At 2:00 p.m. on August 26, 2015, Employee #1 was operating a Ford L9000 truck with snooper boom attachment for bridge inspections. The employee let the bridge inspectors out of the basket onto the bridge's deck with a jersey barrier system. Employee #1 was adj..."
+        },
+        {
+          "record_id": "OSHA-000082",
+          "similarity": 0.9919,
+          "rrf_score": 0.032522,
+          "bm25_score": 21.603,
+          "tfidf_score": 0.2408,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 7:15 a.m. on May 15, 2017, an employee was pouring concrete. While pouring concrete, he was  placing concrete that had a failure in the concrete pump and the end section fell on the employee. The employee was killed from blunt force injuries to his upper ba..."
+        },
+        {
+          "record_id": "OSHA-003637",
+          "similarity": 0.9462,
+          "rrf_score": 0.031025,
+          "bm25_score": 15.22,
+          "tfidf_score": 0.1581,
+          "cause": "caught_in_or_between",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 10:00 a.m. on April 8, 2016, an employee was operating a concrete delivery truck. The employee was setting up to deliver concrete into a pump truck. An investigation later revealed that immediately prior to the incident, the back controls used to operate th..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q13",
+      "query": "Clearing a jammed belt conveyor roller while the conveyor drive motor remains energized",
+      "expected_cause": "caught_in_or_between",
+      "expected_activity": "material_handling_and_hauling",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "electrocution",
+        "activity_category": "other",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "fall_from_height",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-002128",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 25.4006,
+          "tfidf_score": 0.2266,
+          "cause": "fall_from_height",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 7:30 a.m. on January 12, 2017, an employee was operating an Edgar chipper machine.  The employee entered the in-feed end of the conveyor belt to remove a board that had fallen from the conveyor belt.  As the employee retrieved the board, his shirt was caugh..."
+        },
+        {
+          "record_id": "OSHA-000404",
+          "similarity": 0.9839,
+          "rrf_score": 0.032258,
+          "bm25_score": 24.9125,
+          "tfidf_score": 0.2192,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "On April 11, 2017, Employee #1 was straightening a shirt at the end of the conveyor. The employee's hand became caught on the conveyor belt, pulling it between the conveyor roller and the belt. Employee #1 sustained a broken wrist and was hospitalized for his ..."
+        },
+        {
+          "record_id": "OSHA-001598",
+          "similarity": 0.9458,
+          "rrf_score": 0.03101,
+          "bm25_score": 24.0521,
+          "tfidf_score": 0.1928,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 2:00 p.m. on February 7, 2017, and employee was removing metal pieces from the conveyor belt of a magnet roller. His glove became caught and his left arm was pulled between the conveyor belt and the roller. He suffered a radial fracture to his left forearm,..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": false,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q14",
+      "query": "Welding structural steel pipe brackets inside a confined tank using an acetylene torch",
+      "expected_cause": "other",
+      "expected_activity": "other",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "other",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "vehicle_forklift_truck",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Enforce pedestrian/vehicle separation, wheel chocks, seatbelts, and speed limits."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-002354",
+          "similarity": 0.9761,
+          "rrf_score": 0.032002,
+          "bm25_score": 17.684,
+          "tfidf_score": 0.1473,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 12:00 p.m. on December 19, 2016, while Employee #1 conducted welding and grinding activities on a piece of structural steel, a piece of metal shaving lodged into his eye, resulting in an eye infection. "
+        },
+        {
+          "record_id": "OSHA-004253",
+          "similarity": 0.9314,
+          "rrf_score": 0.030536,
+          "bm25_score": 15.879,
+          "tfidf_score": 0.129,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 7:00 a.m. on November 7, 2015, a worker was using oxygen and an acetylene torch to remove clips used to hold the rear hatch of a tanker trailer.The tanker trailer was used to haul water from oil and gas batteries. As the worker used the torch to remove the ..."
+        },
+        {
+          "record_id": "OSHA-001609",
+          "similarity": 0.9251,
+          "rrf_score": 0.030331,
+          "bm25_score": 17.1716,
+          "tfidf_score": 0.1226,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 11:00 a.m. on February 6, 2017, an employee who was a fitter/boilermaker was using a hand held oxygen/acetylene torch to wash old welds from bulkhead ribs located between a ballast tank and a cargo hold inside a vessel. As the employee reached the lowest ac..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": true,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q15",
+      "query": "Paving an asphalt highway lane behind a reversing dump truck and roller",
+      "expected_cause": "struck_by",
+      "expected_activity": "material_handling_and_hauling",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "material_handling_and_hauling",
+        "equipment_category": "vehicle_forklift_truck",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "struck_by",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "vehicle_forklift_truck",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "power_tool_saw_drill",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Establish marked exclusion zones around overhead work, swinging loads, and moving equipment.",
+        "Require high-visibility vests, hard hats, and eye/face protection in active work zones.",
+        "Enforce pedestrian/vehicle separation, wheel chocks, seatbelts, and speed limits.",
+        "Verify blade/point-of-operation guards are intact and use appropriate PPE (eye, face, hearing)."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-004120",
+          "similarity": 0.9841,
+          "rrf_score": 0.032266,
+          "bm25_score": 26.8634,
+          "tfidf_score": 0.2012,
+          "cause": "other",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 11:50 am on December 9, 2015, a crew of 12 to 15 employees of an asphalt paving contractor were paving a rural single lane road running parallel to a single railroad track with a perpendicular road across the track. Dump trucks were backing from a highway o..."
+        },
+        {
+          "record_id": "OSHA-003939",
+          "similarity": 0.9541,
+          "rrf_score": 0.031281,
+          "bm25_score": 17.697,
+          "tfidf_score": 0.217,
+          "cause": "other",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 12:30 p.m. on January 26, 2016, four employees were walking and surveying a highway lane widening project.  One of the employees knelt down to write on a notepad.  A dump truck which was backing into the area to unload sand, backed over the kneeling employe..."
+        },
+        {
+          "record_id": "OSHA-003147",
+          "similarity": 0.9534,
+          "rrf_score": 0.031258,
+          "bm25_score": 19.4968,
+          "tfidf_score": 0.1603,
+          "cause": "struck_by",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 2:28 p.m. on July 22, 2016, Employee #1 and a coworker were re-paving a residential driveway. There were no warning signs or barricades to warn on-coming traffic that workers were working in and near the lane of traffic.  Employee #1 went to m..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q16",
+      "query": "Trimming high branches from an elevated aerial bucket lift near utility lines",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "working_at_height",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "working_at_height",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "fall_from_height",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "vehicle_forklift_truck",
+          "count": 1,
+          "share": 0.3333
+        },
+        {
+          "category": "scaffold_ladder_elevated",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Enforce pedestrian/vehicle separation, wheel chocks, seatbelts, and speed limits."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-004128",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 24.7767,
+          "tfidf_score": 0.2463,
+          "cause": "fall_from_height",
+          "activity_category": "working_at_height",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 10:30 a.m. on December 8, 2015, an employee was trimming branches when they fell from an elevated bucket to the ground.  No further specifics were provided in the original report. "
+        },
+        {
+          "record_id": "OSHA-003716",
+          "similarity": 0.9761,
+          "rrf_score": 0.032002,
+          "bm25_score": 22.7657,
+          "tfidf_score": 0.2155,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "vehicle_forklift_truck",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 12:00 noon on March 21, 2016, an employee was trimming silver maple tree branches from a residential property.  The employee was maneuvering an articulating boom truck bucket to lift and move several branches over to a chipping area.  The employee fell 15 f..."
+        },
+        {
+          "record_id": "OSHA-004000",
+          "similarity": 0.9405,
+          "rrf_score": 0.030835,
+          "bm25_score": 24.1544,
+          "tfidf_score": 0.1574,
+          "cause": "fall_from_height",
+          "activity_category": "material_handling_and_hauling",
+          "equipment_category": "scaffold_ladder_elevated",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 10:30 a.m. on January 13, 2016, an employee was performing tree trimming operations while in the bucket of an aerial lift mounted GMC 7500 truck.  The employee was working in an alley way over an asphalt parking lot, trimming trees near an existing church u..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": true,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q17",
+      "query": "Ripping 2x4 lumber on a portable table saw with the blade guard removed",
+      "expected_cause": "caught_in_or_between",
+      "expected_activity": "other",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "other",
+        "equipment_category": "power_tool_saw_drill",
+        "missing_control_category": "machine_guarding_safe_distance"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "caught_in_or_between",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "power_tool_saw_drill",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "machine_guarding_safe_distance",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Verify lockout/tagout (LOTO) and machine guarding before servicing or clearing jams.",
+        "Never place body parts between moving equipment, suspended loads, or pinch points.",
+        "Verify blade/point-of-operation guards are intact and use appropriate PPE (eye, face, hearing).",
+        "Confirm fixed/interlocked machine guards are secured and maintain safe standoff distances."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-002560",
+          "similarity": 0.9919,
+          "rrf_score": 0.032522,
+          "bm25_score": 22.6236,
+          "tfidf_score": 0.275,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 9:00 a.m. on November 7, 2016, Employee #1, employed by a builder, was operating an unguarded, handfed table saw.  He was ripping a 2 by 4 when his hand came into contact with the table saw's blade.  Emergency services were called, and Employee #1 was trans..."
+        },
+        {
+          "record_id": "OSHA-001328",
+          "similarity": 0.9607,
+          "rrf_score": 0.031498,
+          "bm25_score": 22.0726,
+          "tfidf_score": 0.2286,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 4:30 p.m. on February 20, 2017, an employee was ripping lengths of oak on a table saw. The employee's left hand contacted an unguarded saw blade resulting in amputation of two fingers. The employee was hospitalized and treated for his injuries..."
+        },
+        {
+          "record_id": "OSHA-001256",
+          "similarity": 0.942,
+          "rrf_score": 0.030886,
+          "bm25_score": 23.7236,
+          "tfidf_score": 0.1968,
+          "cause": "caught_in_or_between",
+          "activity_category": "other",
+          "equipment_category": "power_tool_saw_drill",
+          "missing_control_category": "machine_guarding_safe_distance",
+          "narrative_excerpt": "At approximately 6:45 a.m. on February 23, 2017, Employee #1, a machine operator, was cutting lumber with a Whirlwind jump saw. The Whirlwind jump saw is a table saw that had a blade that ascends from under the table when the operator steps on as pedal to acti..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q18",
+      "query": "Torch-cutting steel bridge girder diaphragms from aerial lifts while supported by assist cranes",
+      "expected_cause": "struck_by",
+      "expected_activity": "lifting_and_crane_ops",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "other",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "fall_from_height",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "other",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "crane_hoist_rigging",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "none_or_unspecified",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "rigging_load_inspection_exclusion",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "recommended_checklist": [
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Inspect slings, shackles, and rigging hardware; confirm crane load chart capacity and ground outriggers.",
+        "Perform pre-lift rigging inspection and clear all personnel from under suspended loads."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-002076",
+          "similarity": 1.0,
+          "rrf_score": 0.032787,
+          "bm25_score": 26.1401,
+          "tfidf_score": 0.1686,
+          "cause": "fall_from_height",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "rigging_load_inspection_exclusion",
+          "narrative_excerpt": "On January 15, 2017, a crew, of three employees, was working in the east bunk of the paint shop. The crew consisted of an employee, a coworker, and a Lead-man. The work in the paint shop consisted of finishing bridge girders and other miscellaneous components,..."
+        },
+        {
+          "record_id": "OSHA-000421",
+          "similarity": 0.9612,
+          "rrf_score": 0.031514,
+          "bm25_score": 13.8853,
+          "tfidf_score": 0.13,
+          "cause": "fall_from_height",
+          "activity_category": "lifting_and_crane_ops",
+          "equipment_category": "crane_hoist_rigging",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 2:00 p.m. on April 11, 2017, Employee #1, employed by a construction company, was working at a bridge girder replacement project.  Employee #1 was removing the lattice pins from a lattice boom crane when the lattice section fell and struck him.  Emergency s..."
+        },
+        {
+          "record_id": "OSHA-000288",
+          "similarity": 0.9612,
+          "rrf_score": 0.031514,
+          "bm25_score": 14.1107,
+          "tfidf_score": 0.1069,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 7:00 a.m. on April 18, 2017, an employee was cutting a steel plate with an oxy-acetylene torch on top of a metal gang box. After trimming 1 inch off the 5 inch wide leg of the right side of the 5 by 10 angle iron, the employee put the torch down on the gang..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": false,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q19",
+      "query": "Replacing underground water main pipe using a backhoe next to an unsupported excavation wall",
+      "expected_cause": "caught_in_or_between",
+      "expected_activity": "excavation_and_trenching",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "excavation_and_trenching",
+        "equipment_category": "excavator_heavy_machinery",
+        "missing_control_category": "unspecified_in_text"
+      },
+      "dominant_causes": [
+        {
+          "category": "fall_from_height",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "other",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "excavator_heavy_machinery",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers.",
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Confirm spotter assignments, backup alarms, and swing-radius clearance around heavy machinery."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-004699",
+          "similarity": 0.9919,
+          "rrf_score": 0.032522,
+          "bm25_score": 18.6327,
+          "tfidf_score": 0.1867,
+          "cause": "other",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 8:00 a.m. on July 31, 2015, an employee was working on an excavation.  The employee looked into the excavation when it collapsed and engulfed him when a 10 inch water main broke and he was covered with a water and mud mixture.  The employee drowned as a res..."
+        },
+        {
+          "record_id": "OSHA-004813",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 18.0993,
+          "tfidf_score": 0.1391,
+          "cause": "fall_from_height",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "excavator_heavy_machinery",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 9:00 a.m. on July 8, 2015, an employee was guiding a gasoline tamper from a Case brand 580 Super L loader backhoe bucket as it was lowered into an excavation.  The backhoe fell into the excavation as the backhoe bucket was lowered and fell on top of the emp..."
+        },
+        {
+          "record_id": "OSHA-003118",
+          "similarity": 0.9462,
+          "rrf_score": 0.031025,
+          "bm25_score": 15.2267,
+          "tfidf_score": 0.1428,
+          "cause": "fall_from_height",
+          "activity_category": "excavation_and_trenching",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 12:00 a.m. on July 25, 2016, Employee #1 and Employee #2 entered an unprotected trench to shovel debris which had fallen on the water main pipe that needed repair.  Water had accumulated in the base of the trench.  The trench caved in and Empl..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": false,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": true,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    },
+    {
+      "query_id": "Q20",
+      "query": "Walking across an upper mezzanine deck near unguarded floor openings during punch-list inspection",
+      "expected_cause": "fall_from_height",
+      "expected_activity": "working_at_height",
+      "extraction_source": "rule_fallback",
+      "extracted_profile": {
+        "cause": "other",
+        "activity_category": "other",
+        "equipment_category": "none_or_unspecified",
+        "missing_control_category": "rigging_load_inspection_exclusion"
+      },
+      "dominant_causes": [
+        {
+          "category": "other",
+          "count": 2,
+          "share": 0.6667
+        },
+        {
+          "category": "fall_from_height",
+          "count": 1,
+          "share": 0.3333
+        }
+      ],
+      "equipment_risks": [
+        {
+          "category": "none_or_unspecified",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "missing_controls": [
+        {
+          "category": "unspecified_in_text",
+          "count": 3,
+          "share": 1.0
+        }
+      ],
+      "recommended_checklist": [
+        "Conduct a pre-task Job Hazard Analysis (JHA) covering environmental, thermal, and chemical exposures.",
+        "Verify 100% tie-off / personal fall arrest system or compliant guardrails before elevation.",
+        "Inspect floor openings, skylights, and roof edges for covers or perimeter barriers."
+      ],
+      "top_historical_matches": [
+        {
+          "record_id": "OSHA-003033",
+          "similarity": 0.9685,
+          "rrf_score": 0.031754,
+          "bm25_score": 14.5024,
+          "tfidf_score": 0.1526,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At 5:00 p.m. on August 10, 2016, Employee #1 was seen walking across the floor. The employee dropped to the floor of an apparent heart attack and died. "
+        },
+        {
+          "record_id": "OSHA-001969",
+          "similarity": 0.9552,
+          "rrf_score": 0.031319,
+          "bm25_score": 18.283,
+          "tfidf_score": 0.1039,
+          "cause": "other",
+          "activity_category": "other",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 8:00 a.m. on January 19, 2017, Employee #1 was operating a punch press. He misjudged the area near the ram of the punch press, which was unguarded. Employee #1 held the door frame during the operation of the machine and when he activated the m..."
+        },
+        {
+          "record_id": "OSHA-001387",
+          "similarity": 0.9049,
+          "rrf_score": 0.02967,
+          "bm25_score": 11.9308,
+          "tfidf_score": 0.1094,
+          "cause": "fall_from_height",
+          "activity_category": "formwork_and_concrete",
+          "equipment_category": "none_or_unspecified",
+          "missing_control_category": "unspecified_in_text",
+          "narrative_excerpt": "At approximately 3:05 p.m. on February 16, 2017, an employee was walking across the floor. The employee\u0019s foot got caught in a hole in the floor and he tripped and fell onto his shoulder on the concrete flooring. He suffered from broken bone in shoulder. The e..."
+        }
+      ],
+      "audit": {
+        "all_citations_grounded_in_train_pool": true,
+        "top1_cause_matches_expected": false,
+        "any_top3_cause_matches_expected": true,
+        "extracted_cause_matches_expected": false,
+        "extracted_activity_matches_expected": false,
+        "human_relevance_rating_1_to_5": null,
+        "reviewer_notes": ""
+      }
+    }
+  ]
+}

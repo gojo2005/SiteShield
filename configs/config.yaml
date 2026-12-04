@@ -1,0 +1,23 @@
+project_name: siteshield
+random_seed: 42
+
+paths:
+  raw_csv: data/raw/OSHA HSE DATA_ALL ABSTRACTS 15-17_FINAL.csv
+  splits_dir: data/splits
+  processed_dir: data/processed
+  outputs_dir: outputs
+  checkpoints_dir: outputs/checkpoints
+  reports_dir: outputs/reports
+
+splits:
+  test_size: 150
+  dev_size: 200
+  coded_columns:
+    - degree_of_injury
+    - hospitalized
+    - amputation
+    - loss_of_eye
+    - nature
+    - part_of_body
+    - event
+    - source

@@ -1,0 +1,30 @@
+{
+  "backend_mode": "llm_with_rule_fallback",
+  "model": "llama-3.3-70b-versatile",
+  "fields": {
+    "cause": {
+      "status": "evaluated",
+      "labelled_rows": 26,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "activity_category": {
+      "status": "evaluated",
+      "labelled_rows": 27,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "equipment_category": {
+      "status": "evaluated",
+      "labelled_rows": 150,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    },
+    "missing_control_category": {
+      "status": "evaluated",
+      "labelled_rows": 150,
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    }
+  }
+}

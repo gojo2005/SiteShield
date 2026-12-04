@@ -1,0 +1,449 @@
+{
+  "corpus_source": "data/splits/train_pool.csv",
+  "total_rows": 4497,
+  "coded_columns_checked": [
+    "part_of_body.1",
+    "construction_end_use",
+    "event_type.1"
+  ],
+  "consistency_sanity_metrics": {
+    "fall_from_height_vs_osha_fall_event": {
+      "extracted_count": 1602,
+      "matching_osha_event_count": 1110,
+      "agreement_rate": 0.6929
+    },
+    "struck_by_vs_osha_struck_event": {
+      "extracted_count": 220,
+      "matching_osha_event_count": 186,
+      "agreement_rate": 0.8455
+    },
+    "caught_in_or_between_vs_osha_caught_event": {
+      "extracted_count": 361,
+      "matching_osha_event_count": 306,
+      "agreement_rate": 0.8476
+    },
+    "electrocution_vs_osha_shock_event": {
+      "extracted_count": 205,
+      "matching_osha_event_count": 147,
+      "agreement_rate": 0.7171
+    },
+    "power_tool_saw_drill_vs_upper_extremity_body_part": {
+      "extracted_count": 232,
+      "hand_finger_arm_count": 123,
+      "share": 0.5302
+    },
+    "scaffold_ladder_elevated_vs_osha_fall_event": {
+      "extracted_count": 554,
+      "matching_osha_fall_count": 432,
+      "share": 0.7798
+    }
+  },
+  "cause_vs_part_of_body_top20": [
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Head",
+      "count": 583
+    },
+    {
+      "cause": "other",
+      "_part_label": "Fingers",
+      "count": 320
+    },
+    {
+      "cause": "other",
+      "_part_label": "Whole Body",
+      "count": 275
+    },
+    {
+      "cause": "other",
+      "_part_label": "Head",
+      "count": 259
+    },
+    {
+      "cause": "other",
+      "_part_label": "Heart",
+      "count": 248
+    },
+    {
+      "cause": "other",
+      "_part_label": "Ribs",
+      "count": 163
+    },
+    {
+      "cause": "other",
+      "_part_label": "Internal Injuries",
+      "count": 153
+    },
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Internal Injuries",
+      "count": 151
+    },
+    {
+      "cause": "caught_in_or_between",
+      "_part_label": "Fingers",
+      "count": 150
+    },
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Whole Body",
+      "count": 135
+    },
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Left Leg",
+      "count": 117
+    },
+    {
+      "cause": "other",
+      "_part_label": "Hand",
+      "count": 108
+    },
+    {
+      "cause": "other",
+      "_part_label": "Left Leg",
+      "count": 99
+    },
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Ribs",
+      "count": 76
+    },
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Heart",
+      "count": 74
+    },
+    {
+      "cause": "fall_from_height",
+      "_part_label": "Neck",
+      "count": 65
+    },
+    {
+      "cause": "other",
+      "_part_label": "Lungs (Puncture)",
+      "count": 61
+    },
+    {
+      "cause": "other",
+      "_part_label": "Feet",
+      "count": 59
+    },
+    {
+      "cause": "electrocution",
+      "_part_label": "Whole Body",
+      "count": 58
+    },
+    {
+      "cause": "other",
+      "_part_label": "Neck",
+      "count": 57
+    }
+  ],
+  "cause_vs_event_type_top20": [
+    {
+      "cause": "fall_from_height",
+      "_event_label": "Fall (from elevation)",
+      "count": 1012
+    },
+    {
+      "cause": "other",
+      "_event_label": "Caught in or between",
+      "count": 618
+    },
+    {
+      "cause": "other",
+      "_event_label": "Struck-by",
+      "count": 585
+    },
+    {
+      "cause": "other",
+      "_event_label": "Other",
+      "count": 477
+    },
+    {
+      "cause": "caught_in_or_between",
+      "_event_label": "Caught in or between",
+      "count": 306
+    },
+    {
+      "cause": "fall_from_height",
+      "_event_label": "Struck-by",
+      "count": 264
+    },
+    {
+      "cause": "struck_by",
+      "_event_label": "Struck-by",
+      "count": 177
+    },
+    {
+      "cause": "other",
+      "_event_label": "Card-vascular/resp. fail.",
+      "count": 149
+    },
+    {
+      "cause": "electrocution",
+      "_event_label": "Shock",
+      "count": 147
+    },
+    {
+      "cause": "fall_from_height",
+      "_event_label": "Fall (same level)",
+      "count": 98
+    },
+    {
+      "cause": "fall_from_height",
+      "_event_label": "Caught in or between",
+      "count": 98
+    },
+    {
+      "cause": "other",
+      "_event_label": "Struck against",
+      "count": 82
+    },
+    {
+      "cause": "fall_from_height",
+      "_event_label": "Other",
+      "count": 70
+    },
+    {
+      "cause": "other",
+      "_event_label": "Fall (from elevation)",
+      "count": 66
+    },
+    {
+      "cause": "other",
+      "_event_label": "Inhalation",
+      "count": 60
+    },
+    {
+      "cause": "caught_in_or_between",
+      "_event_label": "Struck-by",
+      "count": 30
+    },
+    {
+      "cause": "fall_from_height",
+      "_event_label": "Struck against",
+      "count": 29
+    },
+    {
+      "cause": "other",
+      "_event_label": "Shock",
+      "count": 25
+    },
+    {
+      "cause": "other",
+      "_event_label": "Fall (same level)",
+      "count": 23
+    },
+    {
+      "cause": "electrocution",
+      "_event_label": "Other",
+      "count": 20
+    }
+  ],
+  "equipment_vs_construction_end_use_top20": [
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 1937
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 783
+    },
+    {
+      "equipment_category": "scaffold_ladder_elevated",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 321
+    },
+    {
+      "equipment_category": "power_tool_saw_drill",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 187
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "Commercial building",
+      "count": 127
+    },
+    {
+      "equipment_category": "electrical_wiring_panel",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 119
+    },
+    {
+      "equipment_category": "crane_hoist_rigging",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 104
+    },
+    {
+      "equipment_category": "excavator_heavy_machinery",
+      "_end_use_label": "<UNSPECIFIED_OR_NON_CONST>",
+      "count": 102
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "Single family or duplex dwelling",
+      "count": 76
+    },
+    {
+      "equipment_category": "scaffold_ladder_elevated",
+      "_end_use_label": "Commercial building",
+      "count": 71
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "Other building",
+      "count": 64
+    },
+    {
+      "equipment_category": "scaffold_ladder_elevated",
+      "_end_use_label": "Single family or duplex dwelling",
+      "count": 63
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "Multi-family dwelling",
+      "count": 55
+    },
+    {
+      "equipment_category": "scaffold_ladder_elevated",
+      "_end_use_label": "Multi-family dwelling",
+      "count": 45
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_end_use_label": "Highway, road, street",
+      "count": 43
+    },
+    {
+      "equipment_category": "scaffold_ladder_elevated",
+      "_end_use_label": "Other building",
+      "count": 28
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "Manufacturing plant",
+      "count": 20
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_end_use_label": "Pipeline",
+      "count": 17
+    },
+    {
+      "equipment_category": "power_tool_saw_drill",
+      "_end_use_label": "Commercial building",
+      "count": 15
+    },
+    {
+      "equipment_category": "electrical_wiring_panel",
+      "_end_use_label": "Commercial building",
+      "count": 15
+    }
+  ],
+  "equipment_vs_part_of_body_top20": [
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Head",
+      "count": 430
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Fingers",
+      "count": 347
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Whole Body",
+      "count": 268
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Heart",
+      "count": 213
+    },
+    {
+      "equipment_category": "scaffold_ladder_elevated",
+      "_part_label": "Head",
+      "count": 203
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_part_label": "Head",
+      "count": 188
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Internal Injuries",
+      "count": 165
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Ribs",
+      "count": 132
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Left Leg",
+      "count": 129
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Hand",
+      "count": 118
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_part_label": "Whole Body",
+      "count": 114
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_part_label": "Internal Injuries",
+      "count": 103
+    },
+    {
+      "equipment_category": "power_tool_saw_drill",
+      "_part_label": "Fingers",
+      "count": 93
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_part_label": "Ribs",
+      "count": 87
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_part_label": "Heart",
+      "count": 75
+    },
+    {
+      "equipment_category": "vehicle_forklift_truck",
+      "_part_label": "Left Leg",
+      "count": 72
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Lungs (Puncture)",
+      "count": 62
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Neck",
+      "count": 62
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Feet",
+      "count": 57
+    },
+    {
+      "equipment_category": "none_or_unspecified",
+      "_part_label": "Arm",
+      "count": 56
+    }
+  ]
+}
