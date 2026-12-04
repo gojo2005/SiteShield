@@ -205,7 +205,8 @@ A high fatal share therefore means "when this goes wrong, it is often severe in 
 
 ### 3. Top Historical events showing electrocution to be reason of death in example taken.
 
-<img width="1867" height="842" alt="Screenshot 2026-12-04 220815" src="https://github.com/user-attachments/assets/efcc7360-1815-47c5-bffb-ae54ce847bb9" />
+<img width="1875" height="877" alt="Screenshot 2026-12-04 220824" src="https://github.com/user-attachments/assets/4d57ba87-4404-4802-a3cb-0048d7a35161" />
+
 
 
 ### 4. Tallying and getting the same result from google search
